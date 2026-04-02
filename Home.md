@@ -7,9 +7,9 @@ providing an overview of their functionality and the latest versions.
 
 | Module Name | Latest Version |
 | -- | -- |
-| [oci/budget](/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget) | v1.0.1 |
-| [oci/identity](/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity) | v1.0.1 |
-| [oci/oci_profile_reader](/langburd/terraform-oci-free-tier-modules/wiki/oci∕oci_profile_reader) | v1.0.0 |
+| [oci/budget](/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget) | v1.0.2 |
+| [oci/identity](/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity) | v1.0.2 |
+| [oci/oci_profile_reader](/langburd/terraform-oci-free-tier-modules/wiki/oci∕oci_profile_reader) | v1.0.1 |
 
 ## How to Use
 

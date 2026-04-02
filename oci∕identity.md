@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_identity" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/identity/v1.0.1"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/identity/v1.0.2"
 
   # See inputs below for additional required parameters
 }
@@ -18,13 +18,13 @@ module "oci_identity" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.6.4 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 6.15.0 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 6.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 6.15.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 6.0 |
 
 ## Modules
 
@@ -45,7 +45,7 @@ No modules.
 | <a name="input_compartment_description"></a> [compartment\_description](#input\_compartment\_description) | (Required) (Updatable) The description you assign to the compartment during creation. Does not have to be unique, and it's changeable. | `string` | `"This is a compartment."` | no |
 | <a name="input_compartment_enable_delete"></a> [compartment\_enable\_delete](#input\_compartment\_enable\_delete) | (Optional) Defaults to true. If set to false the provider will implicitly import the compartment if there is a name collision, and will not actually delete the compartment on destroy or removal of the resource declaration. If set to true, the provider will throw an error on a name collision with another compartment, and will attempt to delete the compartment on destroy or removal of the resource declaration. | `bool` | `true` | no |
 | <a name="input_compartment_freeform_tags"></a> [compartment\_freeform\_tags](#input\_compartment\_freeform\_tags) | (Optional) (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. | `map(string)` | `{}` | no |
-| <a name="input_compartment_name"></a> [compartment\_name](#input\_compartment\_name) | (Required) (Updatable) The name you assign to the compartment during creation. The name must be unique across all compartments in the parent compartment. Avoid entering confidential information. | `string` | `"My Compartment"` | no |
+| <a name="input_compartment_name"></a> [compartment\_name](#input\_compartment\_name) | (Optional) (Updatable) The name you assign to the compartment during creation. The name must be unique across all compartments in the parent compartment. Avoid entering confidential information. | `string` | `"My Compartment"` | no |
 
 ## Outputs
 
@@ -56,11 +56,17 @@ No modules.
 | <a name="output_compartment_freeform_tags"></a> [compartment\_freeform\_tags](#output\_compartment\_freeform\_tags) | The freeform tags of the compartment |
 | <a name="output_compartment_id"></a> [compartment\_id](#output\_compartment\_id) | The OCID of the compartment |
 | <a name="output_compartment_name"></a> [compartment\_name](#output\_compartment\_name) | The name of the compartment |
-| <a name="output_root_compartment_id"></a> [root\_compartment\_id](#output\_root\_compartment\_id) | The OCID of the root compartment |
 
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.0.2` (2026-04-02)
+
+- :twisted_rightwards_arrows:**[PR #28](https://github.com/langburd/terraform-oci-free-tier-modules/pull/28)** - fix: comprehensive codebase review fixes
+- fix: comprehensive codebase review fixes<br><br>- Add OCID validation to identity module's oci_root_compartment variable<br>- Add compartment_name length validation to identity module<br>- Add profile_name non-empty validation to oci_profile_reader module<br>- Add precondition for missing profile with helpful error message<br>- Filter sensitive fields (key_file, fingerprint, passphrase) from oci_profile_reader output<br>- Make budget alert rule conditional via create_alert_rule variable<br>- Fix budget README usage example to match actual variable names<br>- Remove root_compartment_id output that just echoed input variable<br>- Standardize Terraform version constraint to >= 1.6.4 across all modules and examples<br>- Standardize OCI provider version constraint to >= 6.0 across all modules<br>- Align example provider versions to ~> 6.0<br>- Fix tflint install in CI (use unzip instead of gunzip hack)<br>- Pin Python to stable 3.13 instead of pre-release 3.14<br>- Remove commented-out code from CI workflow and pre-commit config<br>- Add comment explaining disabled terraform_module_pinned_source rule<br>- Add native Terraform tests for budget, identity, and oci_profile_reader modules<br><br>Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+- fix: address comprehensive review findings<br><br>- examples: fix broken root_compartment_id output references<br>- oci_profile_reader: add whitespace validation + 2 more tests<br>- all modules: standardize variable block ordering (description→type→default)<br>- examples/two-profiles: add missing output descriptions<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- fix: address all PR review findings<br><br>- oci_profile_reader/main.tf: robust INI parser (trimspace for \r\n,<br>  spaces around =, whitespace-only line filter, can() guard)<br>- oci_profile_reader/outputs.tf: lookup() prevents index panic before<br>  precondition fires; description lists all 3 excluded sensitive fields<br>- oci_profile_reader/tests: document CI dependency for accepts_default test<br>- budget/variables.tf: fix budget_targets (Optional→Required), add<br>  integer validation to budget_amount, add 1-28 range to offset desc,<br>  note alert validations run regardless of create_alert_rule<br>- budget/outputs.tf: document null return when create_alert_rule=false<br>- budget/tests: +11 tests covering all untested validation blocks<br>- identity/variables.tf: fix compartment_name (Required→Optional)<br>- identity/tests: add compartment_enable_delete=false branch test<br>- pre-commit.yml: pin tool versions, set -euo pipefail, curl --fail<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
 ## `v1.0.1` (2026-04-02)
 
