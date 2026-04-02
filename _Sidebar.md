@@ -11,6 +11,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget#v101-2026-04-02">v1.0.1 (2026-04-02)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget#v100-2026-04-02">v1.0.0 (2026-04-02)</a></li>
           </ul>
         </li>
