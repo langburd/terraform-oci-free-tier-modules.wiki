@@ -25,6 +25,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity#v101-2026-04-02">v1.0.1 (2026-04-02)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity#v100-2026-04-02">v1.0.0 (2026-04-02)</a></li>
           </ul>
         </li>
