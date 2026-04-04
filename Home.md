@@ -7,10 +7,14 @@ providing an overview of their functionality and the latest versions.
 
 | Module Name | Latest Version |
 | -- | -- |
+| [oci/autonomous_database](/langburd/terraform-oci-free-tier-modules/wiki/oci∕autonomous_database) | v1.0.0 |
 | [oci/block_volume](/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume) | v1.0.0 |
 | [oci/budget](/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget) | v1.0.2 |
 | [oci/compute](/langburd/terraform-oci-free-tier-modules/wiki/oci∕compute) | v1.0.0 |
 | [oci/identity](/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity) | v1.0.2 |
+| [oci/mysql](/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql) | v1.0.0 |
+| [oci/nosql](/langburd/terraform-oci-free-tier-modules/wiki/oci∕nosql) | v1.0.0 |
+| [oci/notifications](/langburd/terraform-oci-free-tier-modules/wiki/oci∕notifications) | v1.0.0 |
 | [oci/object_storage](/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage) | v1.0.0 |
 | [oci/oci_profile_reader](/langburd/terraform-oci-free-tier-modules/wiki/oci∕oci_profile_reader) | v1.0.1 |
 | [oci/subnet](/langburd/terraform-oci-free-tier-modules/wiki/oci∕subnet) | v1.0.0 |
