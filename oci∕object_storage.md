@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_object_storage" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/object_storage/v1.0.0"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/object_storage/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -17,14 +17,14 @@ module "oci_object_storage" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.6.4 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 6.0 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 8.0, < 9.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 6.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 8.0, < 9.0 |
 
 ## Modules
 
@@ -43,13 +43,15 @@ No modules.
 |------|-------------|------|---------|:--------:|
 | <a name="input_bucket_name"></a> [bucket\_name](#input\_bucket\_name) | (Required) Name of the object storage bucket. Only a-zA-Z0-9.\_- characters are allowed. | `string` | n/a | yes |
 | <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | (Required) Compartment OCID where the bucket will be created. | `string` | n/a | yes |
+| <a name="input_allow_public_access"></a> [allow\_public\_access](#input\_allow\_public\_access) | (Optional) Safety guard: must be set to true before bucket\_access\_type can be set to ObjectRead or ObjectReadWithoutList. Defaults to false to prevent accidental public exposure. | `bool` | `false` | no |
 | <a name="input_auto_tiering"></a> [auto\_tiering](#input\_auto\_tiering) | (Optional) (Updatable) Auto tiering status for the bucket. Supported values: Disabled, InfrequentAccess. | `string` | `"Disabled"` | no |
-| <a name="input_bucket_access_type"></a> [bucket\_access\_type](#input\_bucket\_access\_type) | (Optional) (Updatable) Access type for the bucket. Supported values: NoPublicAccess, ObjectRead, ObjectReadWithoutList. | `string` | `"NoPublicAccess"` | no |
+| <a name="input_bucket_access_type"></a> [bucket\_access\_type](#input\_bucket\_access\_type) | (Optional) (Updatable) Access type for the bucket. Supported values: NoPublicAccess, ObjectRead, ObjectReadWithoutList. Set allow\_public\_access = true before using ObjectRead or ObjectReadWithoutList. | `string` | `"NoPublicAccess"` | no |
 | <a name="input_bucket_defined_tags"></a> [bucket\_defined\_tags](#input\_bucket\_defined\_tags) | (Optional) (Updatable) Defined tags for the bucket. | `map(string)` | `{}` | no |
 | <a name="input_bucket_freeform_tags"></a> [bucket\_freeform\_tags](#input\_bucket\_freeform\_tags) | (Optional) (Updatable) Free-form tags for the bucket. | `map(string)` | `{}` | no |
-| <a name="input_object_events_enabled"></a> [object\_events\_enabled](#input\_object\_events\_enabled) | (Optional) (Updatable) Whether object-level events are emitted for this bucket. | `bool` | `false` | no |
+| <a name="input_kms_key_id"></a> [kms\_key\_id](#input\_kms\_key\_id) | (Optional) The OCID of a KMS key for customer-managed encryption (CMK). Null uses Oracle-managed encryption. Note: CMK requires a paid OCI Vault -- free-tier users should leave this null. | `string` | `null` | no |
+| <a name="input_object_events_enabled"></a> [object\_events\_enabled](#input\_object\_events\_enabled) | (Optional) (Updatable) Whether object-level events are emitted for this bucket. Defaults to true to enable audit trails. | `bool` | `true` | no |
 | <a name="input_storage_tier"></a> [storage\_tier](#input\_storage\_tier) | (Optional) Storage tier for the bucket. Supported values: Standard, Archive. NOTE: This attribute is immutable after bucket creation. | `string` | `"Standard"` | no |
-| <a name="input_versioning"></a> [versioning](#input\_versioning) | (Optional) (Updatable) Versioning state for the bucket. Supported values: Enabled, Suspended, Disabled. | `string` | `"Disabled"` | no |
+| <a name="input_versioning"></a> [versioning](#input\_versioning) | (Optional) (Updatable) Versioning state for the bucket. Defaults to Enabled for data protection. Supported values: Enabled, Suspended, Disabled. | `string` | `"Enabled"` | no |
 
 ## Outputs
 
@@ -62,6 +64,14 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-04-04)
+
+- :twisted_rightwards_arrows:**[PR #37](https://github.com/langburd/terraform-oci-free-tier-modules/pull/37)** - security: implement 30-finding remediation plan across 14 OCI modules
+- feat: constrain OCI provider version to >= 6.0, < 7.0 across all modules<br><br>Prevents consumers from accidentally pulling in breaking OCI provider v7 release.<br><br>Updated providers.tf in 22 modules:<br>- apm<br>- autonomous_database<br>- bastion<br>- block_volume<br>- budget<br>- certificates<br>- compute<br>- connector_hub<br>- email_delivery<br>- identity<br>- load_balancer<br>- logging<br>- monitoring<br>- mysql<br>- network_load_balancer<br>- nosql<br>- notifications<br>- object_storage<br>- subnet<br>- vault<br>- vcn<br>- vpn<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- fix(object_storage): apply security remediations for CKV_OCI_7/8/9 and H-1/I-2<br><br>- Default object_events_enabled to true (CKV_OCI_7) for audit trails<br>- Default versioning to Enabled (CKV_OCI_8/M-6) for data protection<br>- Add allow_public_access guard variable with cross-variable validation on bucket_access_type (H-1)<br>- Add kms_key_id variable with OCID validation (CKV_OCI_9)<br>- Add retention rule irreversibility warning comment (I-2)<br>- Update tests: fix default assertions, add allow_public_access to public_read run, add rejection run for public access without guard<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- Bump Terraform requirement to >= 1.0 and OCI provider to >= 8.0<br><br>Relaxed minimum Terraform version from 1.6.4 to 1.0 across all modules and examples to improve compatibility. Updated OCI provider constraint from >= 6.0 to >= 8.0 (< 9.0 for modules, ~> 8.0 for examples) to align with latest provider capabilities. Updated README documentation to reflect new version requirements.
+- fix: address PR review comments from security remediation review<br><br>- README.md: update OCI provider minimum version to >= 8.0<br>- oci/certificates/providers.tf: bump required_version to >= 1.5<br>  (plantimestamp() was introduced in Terraform 1.5)<br>- oci/object_storage/providers.tf: bump required_version to >= 1.9<br>  (cross-variable validation blocks require Terraform 1.9)<br>- oci/bastion/variables.tf: remove default = [] from<br>  client_cidr_block_allow_list so the variable is genuinely required<br>  rather than having a default that always fails validation<br>- module READMEs: regenerated by terraform-docs<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
 ## `v1.0.0` (2026-04-04)
 

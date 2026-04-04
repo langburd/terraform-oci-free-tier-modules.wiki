@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_vcn" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/vcn/v1.0.0"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/vcn/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -17,14 +17,14 @@ module "oci_vcn" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.6.4 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 6.0 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 8.0, < 9.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 6.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 8.0, < 9.0 |
 
 ## Modules
 
@@ -48,7 +48,7 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | (Required) The OCID of the compartment in which to create the VCN. | `string` | n/a | yes |
-| <a name="input_create_internet_gateway"></a> [create\_internet\_gateway](#input\_create\_internet\_gateway) | (Optional) Whether to create an Internet Gateway and public route table. | `bool` | `true` | no |
+| <a name="input_create_internet_gateway"></a> [create\_internet\_gateway](#input\_create\_internet\_gateway) | (Optional) Whether to create an Internet Gateway and public route table. Defaults to false (secure). Set to true only for subnets that must be reachable from the internet. | `bool` | `false` | no |
 | <a name="input_create_nat_gateway"></a> [create\_nat\_gateway](#input\_create\_nat\_gateway) | (Optional) Whether to create a NAT Gateway and private route table. | `bool` | `false` | no |
 | <a name="input_create_service_gateway"></a> [create\_service\_gateway](#input\_create\_service\_gateway) | (Optional) Whether to create a Service Gateway. When enabled, a service route is added to the public and/or private route tables. | `bool` | `false` | no |
 | <a name="input_vcn_cidr_blocks"></a> [vcn\_cidr\_blocks](#input\_vcn\_cidr\_blocks) | (Optional) (Updatable) The list of one or more IPv4 CIDR blocks for the VCN. | `list(string)` | <pre>[<br/>  "10.0.0.0/16"<br/>]</pre> | no |
@@ -73,6 +73,14 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-04-04)
+
+- :twisted_rightwards_arrows:**[PR #37](https://github.com/langburd/terraform-oci-free-tier-modules/pull/37)** - security: implement 30-finding remediation plan across 14 OCI modules
+- feat: constrain OCI provider version to >= 6.0, < 7.0 across all modules<br><br>Prevents consumers from accidentally pulling in breaking OCI provider v7 release.<br><br>Updated providers.tf in 22 modules:<br>- apm<br>- autonomous_database<br>- bastion<br>- block_volume<br>- budget<br>- certificates<br>- compute<br>- connector_hub<br>- email_delivery<br>- identity<br>- load_balancer<br>- logging<br>- monitoring<br>- mysql<br>- network_load_balancer<br>- nosql<br>- notifications<br>- object_storage<br>- subnet<br>- vault<br>- vcn<br>- vpn<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- fix(vcn,subnet): change IGW default to false, clarify security list, improve subnet DNS label desc<br><br>- vcn: change create_internet_gateway default from true to false (M-4, breaking change)<br>- vcn: add note to security list comment clarifying OCI implicit allow-all egress is not replicated (H-5)<br>- vcn: update tests — rename default run, add creates_igw_when_enabled, add IGW=true to all_gateways, rename no_gateways to no_internet_gateway<br>- subnet: improve subnet_dns_label description with examples and FQDN usage context (L-2)<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- docs(vcn): improve IGW variable description and remove redundant test run<br><br>- Enhanced create_internet_gateway description to clarify the security default (false) and when to enable it<br>- Moved unique security list compartment assertion from no_internet_gateway run into default_creates_vcn_no_igw<br>- Removed redundant no_internet_gateway run that duplicated all gateway-count assertions already tested in default_creates_vcn_no_igw<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- Bump Terraform requirement to >= 1.0 and OCI provider to >= 8.0<br><br>Relaxed minimum Terraform version from 1.6.4 to 1.0 across all modules and examples to improve compatibility. Updated OCI provider constraint from >= 6.0 to >= 8.0 (< 9.0 for modules, ~> 8.0 for examples) to align with latest provider capabilities. Updated README documentation to reflect new version requirements.
 
 ## `v1.0.0` (2026-04-04)
 

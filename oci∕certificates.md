@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_certificates" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/certificates/v1.0.0"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/certificates/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -17,14 +17,14 @@ module "oci_certificates" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.6.4 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 6.0 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 8.0, < 9.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 6.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 8.0, < 9.0 |
 
 ## Modules
 
@@ -44,15 +44,16 @@ No modules.
 | <a name="input_ca_common_name"></a> [ca\_common\_name](#input\_ca\_common\_name) | (Required) Common name (CN) for the certificate authority subject. | `string` | n/a | yes |
 | <a name="input_ca_name"></a> [ca\_name](#input\_ca\_name) | (Required) Name of the certificate authority. | `string` | n/a | yes |
 | <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | (Required) OCID of the compartment in which to create the certificate authority. | `string` | n/a | yes |
+| <a name="input_kms_key_id"></a> [kms\_key\_id](#input\_kms\_key\_id) | (Required) OCID of the KMS key used to protect the certificate authority's private key. | `string` | n/a | yes |
 | <a name="input_ca_config_type"></a> [ca\_config\_type](#input\_ca\_config\_type) | (Optional) Configuration type for the certificate authority. | `string` | `"ROOT_CA_GENERATED_INTERNALLY"` | no |
 | <a name="input_ca_signing_algorithm"></a> [ca\_signing\_algorithm](#input\_ca\_signing\_algorithm) | (Optional) Signing algorithm for the certificate authority. | `string` | `"SHA256_WITH_RSA"` | no |
-| <a name="input_ca_validity_time_of_validity_not_after"></a> [ca\_validity\_time\_of\_validity\_not\_after](#input\_ca\_validity\_time\_of\_validity\_not\_after) | (Optional) RFC3339 timestamp after which the CA certificate is no longer valid. | `string` | `"2035-01-01T00:00:00Z"` | no |
+| <a name="input_ca_validity_time_of_validity_not_after"></a> [ca\_validity\_time\_of\_validity\_not\_after](#input\_ca\_validity\_time\_of\_validity\_not\_after) | (Optional) RFC3339 timestamp after which the CA certificate is no longer valid. Defaults to 3 years from plan time. Rotate CA certificates before expiry -- use OCI Certificate Authority rotation features for seamless renewal. | `string` | `null` | no |
 | <a name="input_certificate_common_name"></a> [certificate\_common\_name](#input\_certificate\_common\_name) | (Optional) Common name (CN) for the certificate subject. Required when create\_certificate is true. | `string` | `null` | no |
 | <a name="input_certificate_config_type"></a> [certificate\_config\_type](#input\_certificate\_config\_type) | (Optional) Configuration type for the certificate. | `string` | `"ISSUED_BY_INTERNAL_CA"` | no |
 | <a name="input_certificate_key_algorithm"></a> [certificate\_key\_algorithm](#input\_certificate\_key\_algorithm) | (Optional) Key algorithm for the certificate. | `string` | `"RSA4096"` | no |
 | <a name="input_certificate_name"></a> [certificate\_name](#input\_certificate\_name) | (Optional) Name of the certificate. | `string` | `"certificate"` | no |
 | <a name="input_certificate_profile_type"></a> [certificate\_profile\_type](#input\_certificate\_profile\_type) | (Optional) Profile type for the certificate. | `string` | `"TLS_SERVER_OR_CLIENT"` | no |
-| <a name="input_certificate_validity_time_of_validity_not_after"></a> [certificate\_validity\_time\_of\_validity\_not\_after](#input\_certificate\_validity\_time\_of\_validity\_not\_after) | (Optional) RFC3339 timestamp after which the certificate is no longer valid. | `string` | `"2034-01-01T00:00:00Z"` | no |
+| <a name="input_certificate_validity_time_of_validity_not_after"></a> [certificate\_validity\_time\_of\_validity\_not\_after](#input\_certificate\_validity\_time\_of\_validity\_not\_after) | (Optional) RFC3339 timestamp after which the certificate is no longer valid. Defaults to 1 year from plan time. Certificates should be rotated annually or sooner -- automate renewal to avoid service outages. | `string` | `null` | no |
 | <a name="input_certificates_defined_tags"></a> [certificates\_defined\_tags](#input\_certificates\_defined\_tags) | (Optional) Defined tags for the certificate authority and certificate. | `map(string)` | `{}` | no |
 | <a name="input_certificates_freeform_tags"></a> [certificates\_freeform\_tags](#input\_certificates\_freeform\_tags) | (Optional) Free-form tags for the certificate authority and certificate. | `map(string)` | `{}` | no |
 | <a name="input_create_certificate"></a> [create\_certificate](#input\_create\_certificate) | (Optional) Whether to create a certificate issued by the certificate authority. | `bool` | `false` | no |
@@ -67,6 +68,14 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-04-04)
+
+- :twisted_rightwards_arrows:**[PR #37](https://github.com/langburd/terraform-oci-free-tier-modules/pull/37)** - security: implement 30-finding remediation plan across 14 OCI modules
+- feat: constrain OCI provider version to >= 6.0, < 7.0 across all modules<br><br>Prevents consumers from accidentally pulling in breaking OCI provider v7 release.<br><br>Updated providers.tf in 22 modules:<br>- apm<br>- autonomous_database<br>- bastion<br>- block_volume<br>- budget<br>- certificates<br>- compute<br>- connector_hub<br>- email_delivery<br>- identity<br>- load_balancer<br>- logging<br>- monitoring<br>- mysql<br>- network_load_balancer<br>- nosql<br>- notifications<br>- object_storage<br>- subnet<br>- vault<br>- vcn<br>- vpn<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- fix(certificates): compute validity dynamically and add required kms_key_id<br><br>Replace hardcoded CA/cert expiry dates with plantimestamp()-based locals<br>(CA: +3 years, cert: +1 year). Add required kms_key_id variable (was<br>silently missing from the resource). Update tests accordingly; all 7 pass.<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- Bump Terraform requirement to >= 1.0 and OCI provider to >= 8.0<br><br>Relaxed minimum Terraform version from 1.6.4 to 1.0 across all modules and examples to improve compatibility. Updated OCI provider constraint from >= 6.0 to >= 8.0 (< 9.0 for modules, ~> 8.0 for examples) to align with latest provider capabilities. Updated README documentation to reflect new version requirements.
+- fix: address PR review comments from security remediation review<br><br>- README.md: update OCI provider minimum version to >= 8.0<br>- oci/certificates/providers.tf: bump required_version to >= 1.5<br>  (plantimestamp() was introduced in Terraform 1.5)<br>- oci/object_storage/providers.tf: bump required_version to >= 1.9<br>  (cross-variable validation blocks require Terraform 1.9)<br>- oci/bastion/variables.tf: remove default = [] from<br>  client_cidr_block_allow_list so the variable is genuinely required<br>  rather than having a default that always fails validation<br>- module READMEs: regenerated by terraform-docs<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
 ## `v1.0.0` (2026-04-04)
 

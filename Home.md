@@ -7,23 +7,29 @@ providing an overview of their functionality and the latest versions.
 
 | Module Name | Latest Version |
 | -- | -- |
-| [oci/autonomous_database](/langburd/terraform-oci-free-tier-modules/wiki/oci∕autonomous_database) | v1.0.0 |
-| [oci/bastion](/langburd/terraform-oci-free-tier-modules/wiki/oci∕bastion) | v1.0.0 |
-| [oci/block_volume](/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume) | v1.0.0 |
-| [oci/budget](/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget) | v1.0.2 |
-| [oci/certificates](/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates) | v1.0.0 |
-| [oci/compute](/langburd/terraform-oci-free-tier-modules/wiki/oci∕compute) | v1.0.0 |
-| [oci/identity](/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity) | v1.0.2 |
-| [oci/load_balancer](/langburd/terraform-oci-free-tier-modules/wiki/oci∕load_balancer) | v1.0.0 |
-| [oci/mysql](/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql) | v1.0.0 |
-| [oci/network_load_balancer](/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_load_balancer) | v1.0.0 |
-| [oci/nosql](/langburd/terraform-oci-free-tier-modules/wiki/oci∕nosql) | v1.0.0 |
-| [oci/notifications](/langburd/terraform-oci-free-tier-modules/wiki/oci∕notifications) | v1.0.0 |
-| [oci/object_storage](/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage) | v1.0.0 |
-| [oci/oci_profile_reader](/langburd/terraform-oci-free-tier-modules/wiki/oci∕oci_profile_reader) | v1.0.1 |
-| [oci/subnet](/langburd/terraform-oci-free-tier-modules/wiki/oci∕subnet) | v1.0.0 |
-| [oci/vault](/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault) | v1.0.0 |
-| [oci/vcn](/langburd/terraform-oci-free-tier-modules/wiki/oci∕vcn) | v1.0.0 |
+| [oci/apm](/langburd/terraform-oci-free-tier-modules/wiki/oci∕apm) | v1.1.0 |
+| [oci/autonomous_database](/langburd/terraform-oci-free-tier-modules/wiki/oci∕autonomous_database) | v1.1.0 |
+| [oci/bastion](/langburd/terraform-oci-free-tier-modules/wiki/oci∕bastion) | v1.1.0 |
+| [oci/block_volume](/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume) | v1.1.0 |
+| [oci/budget](/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget) | v1.1.0 |
+| [oci/certificates](/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates) | v1.1.0 |
+| [oci/compute](/langburd/terraform-oci-free-tier-modules/wiki/oci∕compute) | v1.1.0 |
+| [oci/connector_hub](/langburd/terraform-oci-free-tier-modules/wiki/oci∕connector_hub) | v1.1.0 |
+| [oci/email_delivery](/langburd/terraform-oci-free-tier-modules/wiki/oci∕email_delivery) | v1.1.0 |
+| [oci/identity](/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity) | v1.1.0 |
+| [oci/load_balancer](/langburd/terraform-oci-free-tier-modules/wiki/oci∕load_balancer) | v1.1.0 |
+| [oci/logging](/langburd/terraform-oci-free-tier-modules/wiki/oci∕logging) | v1.0.0 |
+| [oci/monitoring](/langburd/terraform-oci-free-tier-modules/wiki/oci∕monitoring) | v1.0.0 |
+| [oci/mysql](/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql) | v1.1.0 |
+| [oci/network_load_balancer](/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_load_balancer) | v1.1.0 |
+| [oci/nosql](/langburd/terraform-oci-free-tier-modules/wiki/oci∕nosql) | v1.1.0 |
+| [oci/notifications](/langburd/terraform-oci-free-tier-modules/wiki/oci∕notifications) | v1.1.0 |
+| [oci/object_storage](/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage) | v1.1.0 |
+| [oci/oci_profile_reader](/langburd/terraform-oci-free-tier-modules/wiki/oci∕oci_profile_reader) | v1.0.2 |
+| [oci/subnet](/langburd/terraform-oci-free-tier-modules/wiki/oci∕subnet) | v1.1.0 |
+| [oci/vault](/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault) | v1.1.0 |
+| [oci/vcn](/langburd/terraform-oci-free-tier-modules/wiki/oci∕vcn) | v1.1.0 |
+| [oci/vpn](/langburd/terraform-oci-free-tier-modules/wiki/oci∕vpn) | v1.0.0 |
 
 ## How to Use
 

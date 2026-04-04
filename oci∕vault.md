@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_vault" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/vault/v1.0.0"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/vault/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -17,14 +17,14 @@ module "oci_vault" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.6.4 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 6.0 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 8.0, < 9.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 6.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 8.0, < 9.0 |
 
 ## Modules
 
@@ -46,7 +46,7 @@ No modules.
 | <a name="input_key_algorithm"></a> [key\_algorithm](#input\_key\_algorithm) | (Optional) Algorithm for the KMS key. Supported values: AES, RSA, ECDSA. | `string` | `"AES"` | no |
 | <a name="input_key_display_name"></a> [key\_display\_name](#input\_key\_display\_name) | (Optional) Display name for the KMS key. | `string` | `"key"` | no |
 | <a name="input_key_length"></a> [key\_length](#input\_key\_length) | (Optional) Key length in bytes. For AES: 16, 24, or 32. For RSA: 256, 384, or 512. For ECDSA: 32, 48, or 66. | `number` | `32` | no |
-| <a name="input_key_protection_mode"></a> [key\_protection\_mode](#input\_key\_protection\_mode) | (Optional) Protection mode for the key. SOFTWARE allows unlimited free key versions. HSM uses hardware security module. | `string` | `"SOFTWARE"` | no |
+| <a name="input_key_protection_mode"></a> [key\_protection\_mode](#input\_key\_protection\_mode) | (Optional) Protection mode for the key. SOFTWARE (default) is free and suitable for development. HSM (hardware security module) is recommended for production workloads handling sensitive data, but incurs cost and limits key version counts. | `string` | `"SOFTWARE"` | no |
 | <a name="input_vault_defined_tags"></a> [vault\_defined\_tags](#input\_vault\_defined\_tags) | (Optional) Defined tags for the vault and key. | `map(string)` | `{}` | no |
 | <a name="input_vault_display_name"></a> [vault\_display\_name](#input\_vault\_display\_name) | (Optional) Display name for the vault. | `string` | `"vault"` | no |
 | <a name="input_vault_freeform_tags"></a> [vault\_freeform\_tags](#input\_vault\_freeform\_tags) | (Optional) Free-form tags for the vault and key. | `map(string)` | `{}` | no |
@@ -64,6 +64,13 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-04-04)
+
+- :twisted_rightwards_arrows:**[PR #37](https://github.com/langburd/terraform-oci-free-tier-modules/pull/37)** - security: implement 30-finding remediation plan across 14 OCI modules
+- feat: constrain OCI provider version to >= 6.0, < 7.0 across all modules<br><br>Prevents consumers from accidentally pulling in breaking OCI provider v7 release.<br><br>Updated providers.tf in 22 modules:<br>- apm<br>- autonomous_database<br>- bastion<br>- block_volume<br>- budget<br>- certificates<br>- compute<br>- connector_hub<br>- email_delivery<br>- identity<br>- load_balancer<br>- logging<br>- monitoring<br>- mysql<br>- network_load_balancer<br>- nosql<br>- notifications<br>- object_storage<br>- subnet<br>- vault<br>- vcn<br>- vpn<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- docs(vault): warn that HSM is recommended for production<br><br>Update key_protection_mode variable description to clarify that:<br>- SOFTWARE (default) is free and suitable for development<br>- HSM is recommended for production but incurs cost and limits key version counts<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- Bump Terraform requirement to >= 1.0 and OCI provider to >= 8.0<br><br>Relaxed minimum Terraform version from 1.6.4 to 1.0 across all modules and examples to improve compatibility. Updated OCI provider constraint from >= 6.0 to >= 8.0 (< 9.0 for modules, ~> 8.0 for examples) to align with latest provider capabilities. Updated README documentation to reflect new version requirements.
 
 ## `v1.0.0` (2026-04-04)
 

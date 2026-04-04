@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_compute" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/compute/v1.0.0"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/compute/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -17,14 +17,14 @@ module "oci_compute" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.6.4 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 6.0 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 8.0, < 9.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 6.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 8.0, < 9.0 |
 
 ## Modules
 
@@ -44,7 +44,7 @@ No modules.
 | <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | (Required) The OCID of the compartment in which to create the compute instance. | `string` | n/a | yes |
 | <a name="input_image_id"></a> [image\_id](#input\_image\_id) | (Required) The OCID of the image to use for the instance boot volume. | `string` | n/a | yes |
 | <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | (Required) The OCID of the subnet in which to place the instance's primary VNIC. | `string` | n/a | yes |
-| <a name="input_assign_public_ip"></a> [assign\_public\_ip](#input\_assign\_public\_ip) | (Optional) Whether to assign a public IP to the instance's primary VNIC. | `bool` | `true` | no |
+| <a name="input_assign_public_ip"></a> [assign\_public\_ip](#input\_assign\_public\_ip) | (Optional) Whether to assign a public IP to the instance's primary VNIC. Defaults to false (secure). Set to true only when the instance must be reachable from the internet. | `bool` | `false` | no |
 | <a name="input_availability_domain_number"></a> [availability\_domain\_number](#input\_availability\_domain\_number) | (Optional) 1-indexed availability domain number used to select the AD for the instance. | `number` | `1` | no |
 | <a name="input_boot_volume_size_in_gbs"></a> [boot\_volume\_size\_in\_gbs](#input\_boot\_volume\_size\_in\_gbs) | (Optional) Size of the boot volume in GBs. | `number` | `50` | no |
 | <a name="input_compute_defined_tags"></a> [compute\_defined\_tags](#input\_compute\_defined\_tags) | (Optional) (Updatable) Defined tags for the compute instance. | `map(string)` | `{}` | no |
@@ -55,7 +55,7 @@ No modules.
 | <a name="input_shape_memory_in_gbs"></a> [shape\_memory\_in\_gbs](#input\_shape\_memory\_in\_gbs) | (Optional) Amount of memory in GBs for Flex shapes. Ignored for fixed shapes. | `number` | `6` | no |
 | <a name="input_shape_ocpus"></a> [shape\_ocpus](#input\_shape\_ocpus) | (Optional) Number of OCPUs for Flex shapes. Ignored for fixed shapes. | `number` | `1` | no |
 | <a name="input_ssh_authorized_keys"></a> [ssh\_authorized\_keys](#input\_ssh\_authorized\_keys) | (Optional) One or more public SSH keys to place in the instance's authorized\_keys file. Null omits the key from instance metadata. | `string` | `null` | no |
-| <a name="input_user_data"></a> [user\_data](#input\_user\_data) | (Optional) Base64-encoded cloud-init user data to pass to the instance. Null omits user\_data from instance metadata. | `string` | `null` | no |
+| <a name="input_user_data"></a> [user\_data](#input\_user\_data) | (Optional) Base64-encoded cloud-init user data to pass to the instance. Treat cloud-init scripts as trusted code — they run as root on first boot and are visible in the OCI console. Null omits user\_data from instance metadata. | `string` | `null` | no |
 
 ## Outputs
 
@@ -70,6 +70,13 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-04-04)
+
+- :twisted_rightwards_arrows:**[PR #37](https://github.com/langburd/terraform-oci-free-tier-modules/pull/37)** - security: implement 30-finding remediation plan across 14 OCI modules
+- feat: constrain OCI provider version to >= 6.0, < 7.0 across all modules<br><br>Prevents consumers from accidentally pulling in breaking OCI provider v7 release.<br><br>Updated providers.tf in 22 modules:<br>- apm<br>- autonomous_database<br>- bastion<br>- block_volume<br>- budget<br>- certificates<br>- compute<br>- connector_hub<br>- email_delivery<br>- identity<br>- load_balancer<br>- logging<br>- monitoring<br>- mysql<br>- network_load_balancer<br>- nosql<br>- notifications<br>- object_storage<br>- subnet<br>- vault<br>- vcn<br>- vpn<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- fix(compute): apply security remediations C-4, H-2, M-7, M-10, CKV_OCI_4, CKV_OCI_5<br><br>- Default assign_public_ip to false (breaking: secure by default)<br>- Add SSH key format validation (ssh-rsa, ssh-ed25519, ecdsa-sha2-nistp256)<br>- Improve user_data description with security warning (runs as root)<br>- Mark public_ip and private_ip outputs sensitive = true<br>- Enable PV encryption in transit (launch_options)<br>- Disable legacy IMDS endpoints (instance_options)<br>- Update tests: assert new defaults and add rejects_invalid_ssh_key run<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- Bump Terraform requirement to >= 1.0 and OCI provider to >= 8.0<br><br>Relaxed minimum Terraform version from 1.6.4 to 1.0 across all modules and examples to improve compatibility. Updated OCI provider constraint from >= 6.0 to >= 8.0 (< 9.0 for modules, ~> 8.0 for examples) to align with latest provider capabilities. Updated README documentation to reflect new version requirements.
 
 ## `v1.0.0` (2026-04-04)
 

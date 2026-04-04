@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_load_balancer" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/load_balancer/v1.0.0"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/load_balancer/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -17,14 +17,14 @@ module "oci_load_balancer" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.6.4 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 6.0 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 8.0, < 9.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 6.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 8.0, < 9.0 |
 
 ## Modules
 
@@ -48,7 +48,7 @@ No modules.
 | <a name="input_backend_set_name"></a> [backend\_set\_name](#input\_backend\_set\_name) | (Optional) Name of the backend set. | `string` | `"backend-set"` | no |
 | <a name="input_backend_set_policy"></a> [backend\_set\_policy](#input\_backend\_set\_policy) | (Optional) Load balancing policy. Supported values: ROUND\_ROBIN, LEAST\_CONNECTIONS, IP\_HASH. | `string` | `"ROUND_ROBIN"` | no |
 | <a name="input_backends"></a> [backends](#input\_backends) | (Optional) Map of backends to add to the backend set. Keys are unique identifiers; values specify ip\_address and port. | <pre>map(object({<br/>    ip_address = string<br/>    port       = number<br/>  }))</pre> | `{}` | no |
-| <a name="input_health_check_port"></a> [health\_check\_port](#input\_health\_check\_port) | (Optional) Port for the health checker. | `number` | `80` | no |
+| <a name="input_health_check_port"></a> [health\_check\_port](#input\_health\_check\_port) | (Optional) Port for the health checker. Set to the actual port your backend services listen on. Note: this port is not validated against backend ports configured in the backends map. | `number` | `80` | no |
 | <a name="input_health_check_protocol"></a> [health\_check\_protocol](#input\_health\_check\_protocol) | (Optional) Protocol for the health checker. Supported values: HTTP, HTTPS, TCP. | `string` | `"HTTP"` | no |
 | <a name="input_health_check_url_path"></a> [health\_check\_url\_path](#input\_health\_check\_url\_path) | (Optional) URL path for the health checker (HTTP/HTTPS only). | `string` | `"/"` | no |
 | <a name="input_is_private"></a> [is\_private](#input\_is\_private) | (Optional) Whether the load balancer is private (no public IP). | `bool` | `false` | no |
@@ -56,8 +56,8 @@ No modules.
 | <a name="input_lb_display_name"></a> [lb\_display\_name](#input\_lb\_display\_name) | (Optional) Display name for the load balancer. | `string` | `"load-balancer"` | no |
 | <a name="input_lb_freeform_tags"></a> [lb\_freeform\_tags](#input\_lb\_freeform\_tags) | (Optional) Free-form tags for the load balancer. | `map(string)` | `{}` | no |
 | <a name="input_listener_name"></a> [listener\_name](#input\_listener\_name) | (Optional) Name of the listener. | `string` | `"listener"` | no |
-| <a name="input_listener_port"></a> [listener\_port](#input\_listener\_port) | (Optional) Port for the listener. | `number` | `80` | no |
-| <a name="input_listener_protocol"></a> [listener\_protocol](#input\_listener\_protocol) | (Optional) Protocol for the listener. | `string` | `"HTTP"` | no |
+| <a name="input_listener_port"></a> [listener\_port](#input\_listener\_port) | (Optional) Port for the listener. Defaults to 443 when listener\_protocol is HTTPS. | `number` | `443` | no |
+| <a name="input_listener_protocol"></a> [listener\_protocol](#input\_listener\_protocol) | (Optional) Protocol for the listener. Defaults to HTTPS (secure). Set to HTTP only for non-public or legacy endpoints where TLS termination occurs upstream. | `string` | `"HTTPS"` | no |
 
 ## Outputs
 
@@ -69,6 +69,13 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-04-04)
+
+- :twisted_rightwards_arrows:**[PR #37](https://github.com/langburd/terraform-oci-free-tier-modules/pull/37)** - security: implement 30-finding remediation plan across 14 OCI modules
+- feat: constrain OCI provider version to >= 6.0, < 7.0 across all modules<br><br>Prevents consumers from accidentally pulling in breaking OCI provider v7 release.<br><br>Updated providers.tf in 22 modules:<br>- apm<br>- autonomous_database<br>- bastion<br>- block_volume<br>- budget<br>- certificates<br>- compute<br>- connector_hub<br>- email_delivery<br>- identity<br>- load_balancer<br>- logging<br>- monitoring<br>- mysql<br>- network_load_balancer<br>- nosql<br>- notifications<br>- object_storage<br>- subnet<br>- vault<br>- vcn<br>- vpn<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- fix(load_balancer): default listener to HTTPS/443, document health check port<br><br>- Change listener_protocol default from HTTP to HTTPS (C-2)<br>- Change listener_port default from 80 to 443 to match HTTPS default (C-2)<br>- Update health_check_port description to clarify backend port relationship (H-6)<br>- Update tests: assert port 443 and HTTPS protocol in defaults run<br>- Add default_listener_uses_https run to explicitly assert HTTPS defaults (M-9)<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- Bump Terraform requirement to >= 1.0 and OCI provider to >= 8.0<br><br>Relaxed minimum Terraform version from 1.6.4 to 1.0 across all modules and examples to improve compatibility. Updated OCI provider constraint from >= 6.0 to >= 8.0 (< 9.0 for modules, ~> 8.0 for examples) to align with latest provider capabilities. Updated README documentation to reflect new version requirements.
 
 ## `v1.0.0` (2026-04-04)
 

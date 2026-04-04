@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_oci_profile_reader" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/oci_profile_reader/v1.0.1"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/oci_profile_reader/v1.0.2"
 
   # See inputs below for additional required parameters
 }
@@ -17,7 +17,7 @@ module "oci_oci_profile_reader" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.6.4 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
 
 ## Providers
 
@@ -46,6 +46,11 @@ No resources.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.0.2` (2026-04-04)
+
+- :twisted_rightwards_arrows:**[PR #37](https://github.com/langburd/terraform-oci-free-tier-modules/pull/37)** - security: implement 30-finding remediation plan across 14 OCI modules
+- Bump Terraform requirement to >= 1.0 and OCI provider to >= 8.0<br><br>Relaxed minimum Terraform version from 1.6.4 to 1.0 across all modules and examples to improve compatibility. Updated OCI provider constraint from >= 6.0 to >= 8.0 (< 9.0 for modules, ~> 8.0 for examples) to align with latest provider capabilities. Updated README documentation to reflect new version requirements.
 
 ## `v1.0.1` (2026-04-02)
 
