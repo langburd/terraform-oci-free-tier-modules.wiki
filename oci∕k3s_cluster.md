@@ -1,0 +1,75 @@
+# Usage
+
+To use this module in your Terraform, refer to the below module example:
+
+```hcl
+module "oci_k3s_cluster" {
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/k3s_cluster/v1.0.0"
+
+  # See inputs below for additional required parameters
+}
+```
+
+# Attributes
+
+<!-- BEGIN_TF_DOCS -->
+## Requirements
+
+| Name | Version |
+|------|---------|
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.14 |
+| <a name="requirement_ansible"></a> [ansible](#requirement\_ansible) | ~> 1.4 |
+| <a name="requirement_random"></a> [random](#requirement\_random) | >= 3.0 |
+
+## Providers
+
+| Name | Version |
+|------|---------|
+| <a name="provider_ansible"></a> [ansible](#provider\_ansible) | ~> 1.4 |
+| <a name="provider_random"></a> [random](#provider\_random) | >= 3.0 |
+
+## Modules
+
+No modules.
+
+## Resources
+
+| Name | Type |
+|------|------|
+| [ansible_playbook.k3s_agent](https://registry.terraform.io/providers/ansible/ansible/latest/docs/resources/playbook) | resource |
+| [ansible_playbook.k3s_server](https://registry.terraform.io/providers/ansible/ansible/latest/docs/resources/playbook) | resource |
+| [random_password.k3s_token](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/password) | resource |
+
+## Inputs
+
+| Name | Description | Type | Default | Required |
+|------|-------------|------|---------|:--------:|
+| <a name="input_server_ips"></a> [server\_ips](#input\_server\_ips) | List of public IP addresses for K3s server (control plane) nodes. At least one required. | `list(string)` | n/a | yes |
+| <a name="input_ssh_private_key_path"></a> [ssh\_private\_key\_path](#input\_ssh\_private\_key\_path) | Path to the SSH private key file for connecting to K3s nodes. | `string` | n/a | yes |
+| <a name="input_agent_ips"></a> [agent\_ips](#input\_agent\_ips) | List of public IP addresses for K3s agent (worker) nodes. | `list(string)` | `[]` | no |
+| <a name="input_api_endpoint"></a> [api\_endpoint](#input\_api\_endpoint) | API endpoint for the K3s cluster. Defaults to the first server IP. | `string` | `null` | no |
+| <a name="input_extra_agent_args"></a> [extra\_agent\_args](#input\_extra\_agent\_args) | Additional arguments to pass to k3s agent. | `string` | `""` | no |
+| <a name="input_extra_server_args"></a> [extra\_server\_args](#input\_extra\_server\_args) | Additional arguments to pass to k3s server. | `string` | `""` | no |
+| <a name="input_k3s_ansible_path"></a> [k3s\_ansible\_path](#input\_k3s\_ansible\_path) | Path to the k3s-ansible directory containing playbooks. | `string` | `""` | no |
+| <a name="input_k3s_version"></a> [k3s\_version](#input\_k3s\_version) | K3s version to install. Must start with 'v' (e.g. 'v1.31.12+k3s1'). | `string` | `"v1.31.12+k3s1"` | no |
+| <a name="input_ssh_extra_args"></a> [ssh\_extra\_args](#input\_ssh\_extra\_args) | Additional SSH arguments passed to Ansible. Defaults to disabling host key checking for initial provisioning. Set to '' or override for stricter security in trusted environments. | `string` | `"-o StrictHostKeyChecking=no"` | no |
+| <a name="input_ssh_user"></a> [ssh\_user](#input\_ssh\_user) | SSH username to connect to K3s nodes. Oracle Linux images use 'opc'; Ubuntu images use 'ubuntu'. | `string` | `"opc"` | no |
+
+## Outputs
+
+| Name | Description |
+|------|-------------|
+| <a name="output_api_endpoint"></a> [api\_endpoint](#output\_api\_endpoint) | Public IP of the K3s server node (API endpoint). |
+| <a name="output_k3s_token"></a> [k3s\_token](#output\_k3s\_token) | K3s cluster token (sensitive). Used to join additional nodes. |
+| <a name="output_kubeconfig_command"></a> [kubeconfig\_command](#output\_kubeconfig\_command) | SSH command to retrieve the kubeconfig from the K3s server. |
+
+<!-- END_TF_DOCS -->
+
+# Changelog
+
+## `v1.0.0` (2026-04-04)
+
+- :twisted_rightwards_arrows:**[PR #41](https://github.com/langburd/terraform-oci-free-tier-modules/pull/41)** - feat: Kubernetes on OCI Free Tier (NSG, security_list, OKE cluster/node_pool, K3s)
+- feat: add oci/k3s_cluster module with k3s-ansible vendor<br><br>Composite module that deploys K3s on pre-provisioned OCI instances<br>using the ansible/ansible provider's ansible_playbook resource with<br>for_each per host. Vendors k3s-io/k3s-ansible as a git submodule.<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- fix: address PR review comments<br><br>- oci/k3s_cluster: expose ssh_extra_args variable, fix replayable=false, split server/agent playbooks<br>- oci/k3s_cluster: use path.module without abspath<br>- oci/k3s_cluster: change ssh_user default to opc (Oracle Linux default user)<br>- oci/oke_cluster: default is_pod_security_policy_enabled to false (PSP removed in K8s 1.25)<br>- oci/oke_node_pool: remove E2.1.Micro from OKE shape validation; document AD placement<br>- oci/network_security_group: remove unused destination from ingress_rules type, source from egress_rules<br>- examples/free-tier-k3s-cluster: add allowed_mgmt_cidrs variable, fix ssh_user to opc, warn on TLS key in state<br>- examples/free-tier-kubernetes-oke: use oci_core_services data source instead of hard-coded IAD label<br><br>Co-Authored-By: Claude Sonnet <noreply@anthropic.com>
+- fix: address code review issues and fix CI failures<br><br>- fix: rename creates_micro_node_pool to rejects_e2micro_node_shape with expect_failures<br>- fix: add missing rejection test runs for all validation blocks in oke_cluster and oke_node_pool<br>- fix: iterate over allowed_mgmt_cidrs list instead of silently using [0] only<br>- fix: move ssh_private_key_path before optional variables in k3s_cluster<br>- fix: update README provider versions from resolved to constraint strings<br>- fix: add CKV2_OCI_6 skip to .checkov.yml (PSP removed in K8s 1.25+)<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>

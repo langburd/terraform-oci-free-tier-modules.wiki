@@ -159,6 +159,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕k3s_cluster"><b>oci/k3s_cluster</b></a></summary>
+      <ul>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕k3s_cluster#usage">Usage</a></li>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕k3s_cluster#attributes">Attributes</a></li>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕k3s_cluster#changelog">Changelog</a>
+          <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕k3s_cluster#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕load_balancer"><b>oci/load_balancer</b></a></summary>
       <ul>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕load_balancer#usage">Usage</a></li>
@@ -232,6 +246,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_security_group"><b>oci/network_security_group</b></a></summary>
+      <ul>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_security_group#usage">Usage</a></li>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_security_group#attributes">Attributes</a></li>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_security_group#changelog">Changelog</a>
+          <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_security_group#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕nosql"><b>oci/nosql</b></a></summary>
       <ul>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕nosql#usage">Usage</a></li>
@@ -286,6 +314,48 @@
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oci_profile_reader#v102-2026-04-04">v1.0.2 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oci_profile_reader#v101-2026-04-02">v1.0.1 (2026-04-02)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oci_profile_reader#v100-2026-04-02">v1.0.0 (2026-04-02)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_cluster"><b>oci/oke_cluster</b></a></summary>
+      <ul>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_cluster#usage">Usage</a></li>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_cluster#attributes">Attributes</a></li>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_cluster#changelog">Changelog</a>
+          <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_cluster#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_node_pool"><b>oci/oke_node_pool</b></a></summary>
+      <ul>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_node_pool#usage">Usage</a></li>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_node_pool#attributes">Attributes</a></li>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_node_pool#changelog">Changelog</a>
+          <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_node_pool#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕security_list"><b>oci/security_list</b></a></summary>
+      <ul>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕security_list#usage">Usage</a></li>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕security_list#attributes">Attributes</a></li>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕security_list#changelog">Changelog</a>
+          <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕security_list#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
           </ul>
         </li>
       </ul>
