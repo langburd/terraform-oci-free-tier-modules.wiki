@@ -56,6 +56,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume#v113-2026-04-05">v1.1.3 (2026-04-05)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume#v112-2026-04-05">v1.1.2 (2026-04-05)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume#v111-2026-04-05">v1.1.1 (2026-04-05)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
@@ -167,6 +168,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕k3s_cluster#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕k3s_cluster#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕k3s_cluster#v102-2026-04-05">v1.0.2 (2026-04-05)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕k3s_cluster#v101-2026-04-05">v1.0.1 (2026-04-05)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕k3s_cluster#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
           </ul>

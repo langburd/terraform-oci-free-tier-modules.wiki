@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_k3s_cluster" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/k3s_cluster/v1.0.1"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/k3s_cluster/v1.0.2"
 
   # See inputs below for additional required parameters
 }
@@ -66,6 +66,12 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.0.2` (2026-04-05)
+
+- :twisted_rightwards_arrows:**[PR #45](https://github.com/langburd/terraform-oci-free-tier-modules/pull/45)** - fix: resolve terraform plan errors (sensitive outputs, count, for_each)
+- fix: resolve terraform plan errors across three examples<br><br>- Add sensitive = true to compute_public_ip output in free-tier-arm-server<br>  and free-tier-compute-stack, and to server_ip, agent_ips, kubeconfig_command<br>  in free-tier-k3s-cluster (all reference sensitive compute module outputs)<br>- Replace count = var.instance_id != null ? 1 : 0 in oci/block_volume with<br>  a static create_attachment boolean so the count is known at plan time;<br>  update callers and tests accordingly<br>- Replace for_each = toset(var.server_ips/agent_ips) in oci/k3s_cluster with<br>  index-keyed maps so for_each keys are known at plan time<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- fix: mark k3s_cluster api_endpoint and kubeconfig_command outputs as sensitive<br><br>api_endpoint and kubeconfig_command derive from server_ips, which callers<br>populate from compute module outputs marked sensitive = true. Without this,<br>Terraform raises "Output refers to sensitive values" at the module boundary.<br><br>Also adds with_agent_nodes test run to verify index-keyed for_each behavior<br>on agent_ips (required by CLAUDE.md: custom-inputs run per module).<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
 ## `v1.0.1` (2026-04-05)
 

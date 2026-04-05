@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_block_volume" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/block_volume/v1.1.2"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/block_volume/v1.1.3"
 
   # See inputs below for additional required parameters
 }
@@ -46,7 +46,8 @@ No modules.
 | <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | (Required) The OCID of the compartment in which to create the block volume. | `string` | n/a | yes |
 | <a name="input_attachment_type"></a> [attachment\_type](#input\_attachment\_type) | (Optional) The type of volume attachment. Must be 'iscsi' or 'paravirtualized'. | `string` | `"paravirtualized"` | no |
 | <a name="input_backup_policy_id"></a> [backup\_policy\_id](#input\_backup\_policy\_id) | (Optional) The OCID of a backup policy to assign to the volume. Null disables automated backups. Note: automated backups require paid storage -- free-tier users should leave this null. | `string` | `null` | no |
-| <a name="input_instance_id"></a> [instance\_id](#input\_instance\_id) | (Optional) The OCID of the instance to attach this volume to. When null, no volume attachment is created. | `string` | `null` | no |
+| <a name="input_create_attachment"></a> [create\_attachment](#input\_create\_attachment) | (Optional) Whether to create a volume attachment to the instance specified by instance\_id. | `bool` | `false` | no |
+| <a name="input_instance_id"></a> [instance\_id](#input\_instance\_id) | (Optional) The OCID of the instance to attach this volume to. Required when create\_attachment is true. | `string` | `null` | no |
 | <a name="input_is_read_only"></a> [is\_read\_only](#input\_is\_read\_only) | (Optional) Whether the attachment is read-only. | `bool` | `false` | no |
 | <a name="input_kms_key_id"></a> [kms\_key\_id](#input\_kms\_key\_id) | (Optional) The OCID of a KMS key to use for volume encryption (customer-managed key). Null uses Oracle-managed encryption. Note: CMK requires a paid OCI Vault -- free-tier users should leave this null. | `string` | `null` | no |
 | <a name="input_volume_defined_tags"></a> [volume\_defined\_tags](#input\_volume\_defined\_tags) | (Optional) (Updatable) Defined tags for the block volume. | `map(string)` | `{}` | no |
@@ -66,6 +67,13 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.3` (2026-04-05)
+
+- :twisted_rightwards_arrows:**[PR #45](https://github.com/langburd/terraform-oci-free-tier-modules/pull/45)** - fix: resolve terraform plan errors (sensitive outputs, count, for_each)
+- fix: resolve terraform plan errors across three examples<br><br>- Add sensitive = true to compute_public_ip output in free-tier-arm-server<br>  and free-tier-compute-stack, and to server_ip, agent_ips, kubeconfig_command<br>  in free-tier-k3s-cluster (all reference sensitive compute module outputs)<br>- Replace count = var.instance_id != null ? 1 : 0 in oci/block_volume with<br>  a static create_attachment boolean so the count is known at plan time;<br>  update callers and tests accordingly<br>- Replace for_each = toset(var.server_ips/agent_ips) in oci/k3s_cluster with<br>  index-keyed maps so for_each keys are known at plan time<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- Add validation to block_volume create_attachment variable and improve test coverage<br><br>- Add variable validation ensuring instance_id is provided when create_attachment is true<br>- Add test case to verify validation rejects create_attachment without instance_id<br>- Update test assertion message for clarity<br>- Add assertion in k3s_cluster test to verify playbook naming convention
+- fix: normalize oke provider constraint, guard instance_id/create_attachment pairing, fix stale test message<br><br>- examples/free-tier-kubernetes-oke: change provider version from >= 8.0, < 9.0 to ~> 8.0 to match project convention for examples<br>- oci/block_volume: add reverse cross-variable validation so providing instance_id without create_attachment = true is an error, not a silent no-op<br>- oci/block_volume/tests: add rejection run for instance_id-without-create_attachment; fix stale error message referencing old instance_id-null logic<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
 ## `v1.1.2` (2026-04-05)
 
