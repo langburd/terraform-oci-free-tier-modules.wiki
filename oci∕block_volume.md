@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_block_volume" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/block_volume/v1.1.1"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/block_volume/v1.1.2"
 
   # See inputs below for additional required parameters
 }
@@ -59,12 +59,18 @@ No modules.
 
 | Name | Description |
 |------|-------------|
+| <a name="output_backup_policy_assignment_id"></a> [backup\_policy\_assignment\_id](#output\_backup\_policy\_assignment\_id) | OCID of the volume backup policy assignment. Returns null when no backup\_policy\_id is provided. |
 | <a name="output_volume_attachment_id"></a> [volume\_attachment\_id](#output\_volume\_attachment\_id) | OCID of the volume attachment. Returns null when no instance\_id is provided. |
 | <a name="output_volume_id"></a> [volume\_id](#output\_volume\_id) | OCID of the block volume. |
 
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.2` (2026-04-05)
+
+- :twisted_rightwards_arrows:**[PR #43](https://github.com/langburd/terraform-oci-free-tier-modules/pull/43)** - chore: add backup_policy_assignment_id output, strengthen OCID validation, expand block_volume tests
+- chore: improve validation, add backup policy output, update documentation<br><br>- Add backup_policy_assignment_id output to block_volume module<br>- Strengthen OCID validation patterns and error messages in new-module skill<br>- Add validation tests for invalid backup_policy_id, kms_key_id, and empty availability_domain<br>- Expand test coverage for backup policy assignment creation scenarios<br>- Document version pinning for terraform-docs and tflint in README
 
 ## `v1.1.1` (2026-04-05)
 

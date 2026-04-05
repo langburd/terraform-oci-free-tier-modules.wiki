@@ -10,7 +10,7 @@ providing an overview of their functionality and the latest versions.
 | [oci/apm](/langburd/terraform-oci-free-tier-modules/wiki/oci∕apm) | v1.1.0 |
 | [oci/autonomous_database](/langburd/terraform-oci-free-tier-modules/wiki/oci∕autonomous_database) | v1.1.0 |
 | [oci/bastion](/langburd/terraform-oci-free-tier-modules/wiki/oci∕bastion) | v1.1.0 |
-| [oci/block_volume](/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume) | v1.1.1 |
+| [oci/block_volume](/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume) | v1.1.2 |
 | [oci/budget](/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget) | v1.1.0 |
 | [oci/certificates](/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates) | v1.1.0 |
 | [oci/compute](/langburd/terraform-oci-free-tier-modules/wiki/oci∕compute) | v1.1.0 |
