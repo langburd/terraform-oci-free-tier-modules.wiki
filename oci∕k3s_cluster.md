@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_k3s_cluster" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/k3s_cluster/v1.0.0"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/k3s_cluster/v1.0.1"
 
   # See inputs below for additional required parameters
 }
@@ -51,7 +51,7 @@ No modules.
 | <a name="input_extra_agent_args"></a> [extra\_agent\_args](#input\_extra\_agent\_args) | Additional arguments to pass to k3s agent. | `string` | `""` | no |
 | <a name="input_extra_server_args"></a> [extra\_server\_args](#input\_extra\_server\_args) | Additional arguments to pass to k3s server. | `string` | `""` | no |
 | <a name="input_k3s_ansible_path"></a> [k3s\_ansible\_path](#input\_k3s\_ansible\_path) | Path to the k3s-ansible directory containing playbooks. | `string` | `""` | no |
-| <a name="input_k3s_version"></a> [k3s\_version](#input\_k3s\_version) | K3s version to install. Must start with 'v' (e.g. 'v1.31.12+k3s1'). | `string` | `"v1.31.12+k3s1"` | no |
+| <a name="input_k3s_version"></a> [k3s\_version](#input\_k3s\_version) | K3s version to install. Must start with 'v' (e.g. 'v1.35.3+k3s1'). | `string` | `"v1.35.3+k3s1"` | no |
 | <a name="input_ssh_extra_args"></a> [ssh\_extra\_args](#input\_ssh\_extra\_args) | Additional SSH arguments passed to Ansible. Defaults to disabling host key checking for initial provisioning. Set to '' or override for stricter security in trusted environments. | `string` | `"-o StrictHostKeyChecking=no"` | no |
 | <a name="input_ssh_user"></a> [ssh\_user](#input\_ssh\_user) | SSH username to connect to K3s nodes. Oracle Linux images use 'opc'; Ubuntu images use 'ubuntu'. | `string` | `"opc"` | no |
 
@@ -66,6 +66,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.0.1` (2026-04-05)
+
+- :twisted_rightwards_arrows:**[PR #42](https://github.com/langburd/terraform-oci-free-tier-modules/pull/42)** - chore: dev experience improvements, skill scaffolding, block_volume fix, README update
+- chore: add dev experience skills, fix block_volume test, update README<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
 ## `v1.0.0` (2026-04-04)
 

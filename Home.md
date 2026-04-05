@@ -10,14 +10,14 @@ providing an overview of their functionality and the latest versions.
 | [oci/apm](/langburd/terraform-oci-free-tier-modules/wiki/oci∕apm) | v1.1.0 |
 | [oci/autonomous_database](/langburd/terraform-oci-free-tier-modules/wiki/oci∕autonomous_database) | v1.1.0 |
 | [oci/bastion](/langburd/terraform-oci-free-tier-modules/wiki/oci∕bastion) | v1.1.0 |
-| [oci/block_volume](/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume) | v1.1.0 |
+| [oci/block_volume](/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume) | v1.1.1 |
 | [oci/budget](/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget) | v1.1.0 |
 | [oci/certificates](/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates) | v1.1.0 |
 | [oci/compute](/langburd/terraform-oci-free-tier-modules/wiki/oci∕compute) | v1.1.0 |
 | [oci/connector_hub](/langburd/terraform-oci-free-tier-modules/wiki/oci∕connector_hub) | v1.1.0 |
 | [oci/email_delivery](/langburd/terraform-oci-free-tier-modules/wiki/oci∕email_delivery) | v1.1.0 |
 | [oci/identity](/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity) | v1.1.0 |
-| [oci/k3s_cluster](/langburd/terraform-oci-free-tier-modules/wiki/oci∕k3s_cluster) | v1.0.0 |
+| [oci/k3s_cluster](/langburd/terraform-oci-free-tier-modules/wiki/oci∕k3s_cluster) | v1.0.1 |
 | [oci/load_balancer](/langburd/terraform-oci-free-tier-modules/wiki/oci∕load_balancer) | v1.1.0 |
 | [oci/logging](/langburd/terraform-oci-free-tier-modules/wiki/oci∕logging) | v1.0.0 |
 | [oci/monitoring](/langburd/terraform-oci-free-tier-modules/wiki/oci∕monitoring) | v1.0.0 |

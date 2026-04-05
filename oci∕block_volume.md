@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_block_volume" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/block_volume/v1.1.0"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/block_volume/v1.1.1"
 
   # See inputs below for additional required parameters
 }
@@ -36,6 +36,7 @@ No modules.
 |------|------|
 | [oci_core_volume.this](https://registry.terraform.io/providers/oracle/oci/latest/docs/resources/core_volume) | resource |
 | [oci_core_volume_attachment.this](https://registry.terraform.io/providers/oracle/oci/latest/docs/resources/core_volume_attachment) | resource |
+| [oci_core_volume_backup_policy_assignment.this](https://registry.terraform.io/providers/oracle/oci/latest/docs/resources/core_volume_backup_policy_assignment) | resource |
 
 ## Inputs
 
@@ -64,6 +65,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.1` (2026-04-05)
+
+- :twisted_rightwards_arrows:**[PR #42](https://github.com/langburd/terraform-oci-free-tier-modules/pull/42)** - chore: dev experience improvements, skill scaffolding, block_volume fix, README update
+- chore: add dev experience skills, fix block_volume test, update README<br><br>Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
 ## `v1.1.0` (2026-04-04)
 
