@@ -17,7 +17,7 @@ providing an overview of their functionality and the latest versions.
 | [oci/connector_hub](/langburd/terraform-oci-free-tier-modules/wiki/oci∕connector_hub) | v1.1.0 |
 | [oci/email_delivery](/langburd/terraform-oci-free-tier-modules/wiki/oci∕email_delivery) | v1.1.0 |
 | [oci/identity](/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity) | v1.1.0 |
-| [oci/k3s_cluster](/langburd/terraform-oci-free-tier-modules/wiki/oci∕k3s_cluster) | v1.0.2 |
+| [oci/k3s_cluster](/langburd/terraform-oci-free-tier-modules/wiki/oci∕k3s_cluster) | v1.0.3 |
 | [oci/load_balancer](/langburd/terraform-oci-free-tier-modules/wiki/oci∕load_balancer) | v1.1.0 |
 | [oci/logging](/langburd/terraform-oci-free-tier-modules/wiki/oci∕logging) | v1.0.0 |
 | [oci/monitoring](/langburd/terraform-oci-free-tier-modules/wiki/oci∕monitoring) | v1.0.0 |
@@ -33,7 +33,7 @@ providing an overview of their functionality and the latest versions.
 | [oci/security_list](/langburd/terraform-oci-free-tier-modules/wiki/oci∕security_list) | v1.0.0 |
 | [oci/subnet](/langburd/terraform-oci-free-tier-modules/wiki/oci∕subnet) | v1.1.0 |
 | [oci/vault](/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault) | v1.1.0 |
-| [oci/vcn](/langburd/terraform-oci-free-tier-modules/wiki/oci∕vcn) | v1.1.0 |
+| [oci/vcn](/langburd/terraform-oci-free-tier-modules/wiki/oci∕vcn) | v1.1.1 |
 | [oci/vpn](/langburd/terraform-oci-free-tier-modules/wiki/oci∕vpn) | v1.0.0 |
 
 ## How to Use

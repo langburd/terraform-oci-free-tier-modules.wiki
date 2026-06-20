@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_k3s_cluster" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/k3s_cluster/v1.0.2"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/k3s_cluster/v1.0.3"
 
   # See inputs below for additional required parameters
 }
@@ -66,6 +66,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.0.3` (2026-06-20)
+
+- :twisted_rightwards_arrows:**[PR #51](https://github.com/langburd/terraform-oci-free-tier-modules/pull/51)** - fix(vcn): gate Service Gateway route on public RT behind opt-in flag
+- fix(vcn): gate Service Gateway route on public RT behind opt-in flag<br><br>OCI rejects a route table that contains both an Internet Gateway route<br>and a Service Gateway route for 'All Services in Oracle Services Network'.<br>Previously, create_service_gateway=true always added the SGW route to<br>both the public and private route tables, causing a 400-InvalidParameter<br>on apply.<br><br>Fix: add add_service_gateway_to_public_rt (default false) to guard the<br>dynamic block in the public route table. The private route table is<br>unaffected — its SGW route is always added when create_service_gateway=true.<br>Existing callers are not broken by this change (the default suppresses<br>what was previously an always-applied but invalid rule).
 
 ## `v1.0.2` (2026-04-05)
 
