@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_budget" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/budget/v1.1.1"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/budget/v2.0.0"
 
   # See inputs below for additional required parameters
 }
@@ -18,13 +18,13 @@ module "oci_budget" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 8.0, < 9.0 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 9.0, < 10.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 8.0, < 9.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 9.0, < 10.0 |
 
 ## Modules
 
@@ -41,8 +41,6 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_budget_compartment_id"></a> [budget\_compartment\_id](#input\_budget\_compartment\_id) | Compartment OCID for the budget. Must be the root tenancy OCID. | `string` | n/a | yes |
-| <a name="input_budget_targets"></a> [budget\_targets](#input\_budget\_targets) | (Required) The list of targets on which the budget is applied. If targetType is 'COMPARTMENT', the targets contain the list of compartment OCIDs. If targetType is 'TAG', the targets contain the list of cost tracking tag identifiers in the form of '{tagNamespace}.{tagKey}.{tagValue}'. Currently, the array should contain exactly one item. | `list(string)` | n/a | yes |
 | <a name="input_alert_defined_tags"></a> [alert\_defined\_tags](#input\_alert\_defined\_tags) | Defined tags for the alert rule. | `map(string)` | `{}` | no |
 | <a name="input_alert_description"></a> [alert\_description](#input\_alert\_description) | Description for alert rule. | `string` | `""` | no |
 | <a name="input_alert_display_name"></a> [alert\_display\_name](#input\_alert\_display\_name) | Display name of the alert rule. Only a-zA-Z0-9.-\_ characters are allowed. | `string` | `"Alert_on_0.01_forecast_spend"` | no |
@@ -53,6 +51,7 @@ No modules.
 | <a name="input_alert_threshold_type"></a> [alert\_threshold\_type](#input\_alert\_threshold\_type) | Type of threshold. | `string` | `"PERCENTAGE"` | no |
 | <a name="input_alert_type"></a> [alert\_type](#input\_alert\_type) | Type of alert rule. | `string` | `"FORECAST"` | no |
 | <a name="input_budget_amount"></a> [budget\_amount](#input\_budget\_amount) | (Required) (Updatable) The amount of the budget expressed as a whole number in the currency of the customer's rate card. | `number` | `1` | no |
+| <a name="input_budget_compartment_id"></a> [budget\_compartment\_id](#input\_budget\_compartment\_id) | Compartment OCID for the budget. Must be the root tenancy OCID. | `string` | n/a | yes |
 | <a name="input_budget_defined_tags"></a> [budget\_defined\_tags](#input\_budget\_defined\_tags) | Defined tags for the budget. | `map(string)` | `{}` | no |
 | <a name="input_budget_description"></a> [budget\_description](#input\_budget\_description) | Description of the budget. | `string` | `""` | no |
 | <a name="input_budget_display_name"></a> [budget\_display\_name](#input\_budget\_display\_name) | Display name for the budget. Only a-zA-Z0-9.-\_ characters are allowed. | `string` | `"MonthlyBudget"` | no |
@@ -61,6 +60,7 @@ No modules.
 | <a name="input_budget_processing_period_type"></a> [budget\_processing\_period\_type](#input\_budget\_processing\_period\_type) | Processing period type (INVOICE or MONTH). | `string` | `"MONTH"` | no |
 | <a name="input_budget_reset_period"></a> [budget\_reset\_period](#input\_budget\_reset\_period) | (Required) (Updatable) The reset period for the budget. Valid value is MONTHLY. | `string` | `"MONTHLY"` | no |
 | <a name="input_budget_target_type"></a> [budget\_target\_type](#input\_budget\_target\_type) | The type of target for the budget. | `string` | `"COMPARTMENT"` | no |
+| <a name="input_budget_targets"></a> [budget\_targets](#input\_budget\_targets) | (Required) The list of targets on which the budget is applied. If targetType is 'COMPARTMENT', the targets contain the list of compartment OCIDs. If targetType is 'TAG', the targets contain the list of cost tracking tag identifiers in the form of '{tagNamespace}.{tagKey}.{tagValue}'. Currently, the array should contain exactly one item. | `list(string)` | n/a | yes |
 | <a name="input_create_alert_rule"></a> [create\_alert\_rule](#input\_create\_alert\_rule) | Whether to create a budget alert rule. Note: alert variable validations (alert\_type, alert\_threshold, etc.) are always enforced by Terraform regardless of this setting. | `bool` | `true` | no |
 
 ## Outputs
@@ -73,6 +73,14 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v2.0.0` (2026-10-16)
+
+- :twisted_rightwards_arrows:**[PR #55](https://github.com/langburd/terraform-oci-free-tier-modules/pull/55)** - feat!: require OCI provider v9
+- chore(deps): update terraform oci to v9
+- feat!: require OCI provider v9<br><br>Modules now require oracle/oci >= 9.0, < 10.0 (replaces Renovate's<br>"< 9.11", which dropped the lower bound). Examples use ~> 9.0.<br>The only v9 breaking change (removal of distributed_database) does<br>not affect any module.<br><br>BREAKING CHANGE: consumers must use oracle/oci v9.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:langburd/terraform-oci-free-tier-modules#55 -->
 
 ## `v1.1.1` (2026-06-20)
 

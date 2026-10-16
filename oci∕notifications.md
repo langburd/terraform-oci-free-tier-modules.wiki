@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_notifications" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/notifications/v1.1.1"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/notifications/v2.0.0"
 
   # See inputs below for additional required parameters
 }
@@ -18,13 +18,13 @@ module "oci_notifications" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 8.0, < 9.0 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 9.0, < 10.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 8.0, < 9.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 9.0, < 10.0 |
 
 ## Modules
 
@@ -42,11 +42,11 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | (Required) The OCID of the compartment where the notification topic will be created. | `string` | n/a | yes |
-| <a name="input_topic_name"></a> [topic\_name](#input\_topic\_name) | (Required) The name of the topic. Topic names must be unique across the entire tenancy. | `string` | n/a | yes |
 | <a name="input_notifications_defined_tags"></a> [notifications\_defined\_tags](#input\_notifications\_defined\_tags) | (Optional) (Updatable) Defined tags for the notification topic resource. | `map(string)` | `{}` | no |
 | <a name="input_notifications_freeform_tags"></a> [notifications\_freeform\_tags](#input\_notifications\_freeform\_tags) | (Optional) (Updatable) Free-form tags for the notification topic resource. | `map(string)` | `{}` | no |
 | <a name="input_subscriptions"></a> [subscriptions](#input\_subscriptions) | (Optional) A map of subscriptions to create on the topic. Each subscription requires a protocol and endpoint. Supported protocols: EMAIL, HTTPS, SLACK, PAGERDUTY, GFC. | <pre>map(object({<br/>    protocol = string<br/>    endpoint = string<br/>  }))</pre> | `{}` | no |
 | <a name="input_topic_description"></a> [topic\_description](#input\_topic\_description) | (Optional) (Updatable) The description of the topic. | `string` | `null` | no |
+| <a name="input_topic_name"></a> [topic\_name](#input\_topic\_name) | (Required) The name of the topic. Topic names must be unique across the entire tenancy. | `string` | n/a | yes |
 
 ## Outputs
 
@@ -59,6 +59,14 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v2.0.0` (2026-10-16)
+
+- :twisted_rightwards_arrows:**[PR #55](https://github.com/langburd/terraform-oci-free-tier-modules/pull/55)** - feat!: require OCI provider v9
+- chore(deps): update terraform oci to v9
+- feat!: require OCI provider v9<br><br>Modules now require oracle/oci >= 9.0, < 10.0 (replaces Renovate's<br>"< 9.11", which dropped the lower bound). Examples use ~> 9.0.<br>The only v9 breaking change (removal of distributed_database) does<br>not affect any module.<br><br>BREAKING CHANGE: consumers must use oracle/oci v9.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:langburd/terraform-oci-free-tier-modules#55 -->
 
 ## `v1.1.1` (2026-06-20)
 

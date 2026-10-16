@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_network_security_group" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/network_security_group/v1.0.1"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/network_security_group/v2.0.0"
 
   # See inputs below for additional required parameters
 }
@@ -18,13 +18,13 @@ module "oci_network_security_group" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 8.0, < 9.0 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 9.0, < 10.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 8.0, < 9.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 9.0, < 10.0 |
 
 ## Modules
 
@@ -42,12 +42,12 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | Compartment OCID where the NSG will be created. | `string` | n/a | yes |
-| <a name="input_vcn_id"></a> [vcn\_id](#input\_vcn\_id) | VCN OCID in which the NSG will be created. | `string` | n/a | yes |
 | <a name="input_egress_rules"></a> [egress\_rules](#input\_egress\_rules) | Map of egress (outbound) security rules. Use `destination` and `destination_type` to specify the traffic target. | <pre>map(object({<br/>    protocol         = string<br/>    destination      = optional(string)<br/>    destination_type = optional(string, "CIDR_BLOCK")<br/>    tcp_options = optional(object({<br/>      destination_port_range = object({<br/>        min = number<br/>        max = number<br/>      })<br/>    }))<br/>    udp_options = optional(object({<br/>      destination_port_range = object({<br/>        min = number<br/>        max = number<br/>      })<br/>    }))<br/>    icmp_options = optional(object({<br/>      type = number<br/>      code = optional(number) # null = all codes<br/>    }))<br/>    description = optional(string, "")<br/>  }))</pre> | `{}` | no |
 | <a name="input_ingress_rules"></a> [ingress\_rules](#input\_ingress\_rules) | Map of ingress (inbound) security rules. Use `source` and `source_type` to specify the traffic origin. | <pre>map(object({<br/>    protocol    = string<br/>    source      = optional(string)<br/>    source_type = optional(string, "CIDR_BLOCK")<br/>    tcp_options = optional(object({<br/>      destination_port_range = object({<br/>        min = number<br/>        max = number<br/>      })<br/>    }))<br/>    udp_options = optional(object({<br/>      destination_port_range = object({<br/>        min = number<br/>        max = number<br/>      })<br/>    }))<br/>    icmp_options = optional(object({<br/>      type = number<br/>      code = optional(number) # null = all codes<br/>    }))<br/>    description = optional(string, "")<br/>  }))</pre> | `{}` | no |
 | <a name="input_nsg_defined_tags"></a> [nsg\_defined\_tags](#input\_nsg\_defined\_tags) | Defined tags for the Network Security Group. | `map(string)` | `{}` | no |
 | <a name="input_nsg_display_name"></a> [nsg\_display\_name](#input\_nsg\_display\_name) | Display name for the Network Security Group. | `string` | `"nsg"` | no |
 | <a name="input_nsg_freeform_tags"></a> [nsg\_freeform\_tags](#input\_nsg\_freeform\_tags) | Free-form tags for the Network Security Group. | `map(string)` | `{}` | no |
+| <a name="input_vcn_id"></a> [vcn\_id](#input\_vcn\_id) | VCN OCID in which the NSG will be created. | `string` | n/a | yes |
 
 ## Outputs
 
@@ -58,6 +58,14 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v2.0.0` (2026-10-16)
+
+- :twisted_rightwards_arrows:**[PR #55](https://github.com/langburd/terraform-oci-free-tier-modules/pull/55)** - feat!: require OCI provider v9
+- chore(deps): update terraform oci to v9
+- feat!: require OCI provider v9<br><br>Modules now require oracle/oci >= 9.0, < 10.0 (replaces Renovate's<br>"< 9.11", which dropped the lower bound). Examples use ~> 9.0.<br>The only v9 breaking change (removal of distributed_database) does<br>not affect any module.<br><br>BREAKING CHANGE: consumers must use oracle/oci v9.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:langburd/terraform-oci-free-tier-modules#55 -->
 
 ## `v1.0.1` (2026-06-20)
 

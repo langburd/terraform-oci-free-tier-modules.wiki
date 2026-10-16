@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_connector_hub" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/connector_hub/v1.1.1"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/connector_hub/v2.0.0"
 
   # See inputs below for additional required parameters
 }
@@ -18,13 +18,13 @@ module "oci_connector_hub" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 8.0, < 9.0 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 9.0, < 10.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 8.0, < 9.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 9.0, < 10.0 |
 
 ## Modules
 
@@ -41,14 +41,14 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | (Required) The OCID of the compartment containing the service connector. | `string` | n/a | yes |
-| <a name="input_source_kind"></a> [source\_kind](#input\_source\_kind) | (Required) The type of source for the service connector. Valid values: logging, monitoring, streaming. | `string` | n/a | yes |
-| <a name="input_target_kind"></a> [target\_kind](#input\_target\_kind) | (Required) The type of target for the service connector. Valid values: objectStorage, notifications, streaming, monitoring, functions, loggingAnalytics. | `string` | n/a | yes |
 | <a name="input_connector_defined_tags"></a> [connector\_defined\_tags](#input\_connector\_defined\_tags) | Defined tags for the service connector resource. | `map(string)` | `{}` | no |
 | <a name="input_connector_description"></a> [connector\_description](#input\_connector\_description) | (Optional) (Updatable) The description of the service connector. | `string` | `null` | no |
 | <a name="input_connector_display_name"></a> [connector\_display\_name](#input\_connector\_display\_name) | (Optional) (Updatable) A user-friendly name for the service connector. | `string` | `"service-connector"` | no |
 | <a name="input_connector_freeform_tags"></a> [connector\_freeform\_tags](#input\_connector\_freeform\_tags) | Free-form tags for the service connector resource. | `map(string)` | `{}` | no |
 | <a name="input_connector_state"></a> [connector\_state](#input\_connector\_state) | (Optional) (Updatable) The target state for the service connector. Valid values: ACTIVE, INACTIVE. | `string` | `"ACTIVE"` | no |
+| <a name="input_source_kind"></a> [source\_kind](#input\_source\_kind) | (Required) The type of source for the service connector. Valid values: logging, monitoring, streaming. | `string` | n/a | yes |
 | <a name="input_source_log_sources"></a> [source\_log\_sources](#input\_source\_log\_sources) | (Optional) List of log sources for logging source kind. Each entry specifies compartment\_id and optionally log\_group\_id and log\_id. | <pre>list(object({<br/>    compartment_id = string<br/>    log_group_id   = optional(string)<br/>    log_id         = optional(string)<br/>  }))</pre> | `[]` | no |
+| <a name="input_target_kind"></a> [target\_kind](#input\_target\_kind) | (Required) The type of target for the service connector. Valid values: objectStorage, notifications, streaming, monitoring, functions, loggingAnalytics. | `string` | n/a | yes |
 | <a name="input_target_object_storage_bucket"></a> [target\_object\_storage\_bucket](#input\_target\_object\_storage\_bucket) | (Optional) The target object storage bucket name. Required when target\_kind is objectStorage. | `string` | `null` | no |
 | <a name="input_target_object_storage_namespace"></a> [target\_object\_storage\_namespace](#input\_target\_object\_storage\_namespace) | (Optional) The target object storage namespace. Required when target\_kind is objectStorage. | `string` | `null` | no |
 | <a name="input_target_topic_id"></a> [target\_topic\_id](#input\_target\_topic\_id) | (Optional) The OCID of the target notifications topic. Required when target\_kind is notifications. | `string` | `null` | no |
@@ -63,6 +63,14 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v2.0.0` (2026-10-16)
+
+- :twisted_rightwards_arrows:**[PR #55](https://github.com/langburd/terraform-oci-free-tier-modules/pull/55)** - feat!: require OCI provider v9
+- chore(deps): update terraform oci to v9
+- feat!: require OCI provider v9<br><br>Modules now require oracle/oci >= 9.0, < 10.0 (replaces Renovate's<br>"< 9.11", which dropped the lower bound). Examples use ~> 9.0.<br>The only v9 breaking change (removal of distributed_database) does<br>not affect any module.<br><br>BREAKING CHANGE: consumers must use oracle/oci v9.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:langburd/terraform-oci-free-tier-modules#55 -->
 
 ## `v1.1.1` (2026-06-20)
 

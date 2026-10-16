@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_autonomous_database" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/autonomous_database/v1.1.1"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/autonomous_database/v2.0.0"
 
   # See inputs below for additional required parameters
 }
@@ -18,13 +18,13 @@ module "oci_autonomous_database" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 8.0, < 9.0 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 9.0, < 10.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 8.0, < 9.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 9.0, < 10.0 |
 
 ## Modules
 
@@ -41,13 +41,13 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_admin_password"></a> [admin\_password](#input\_admin\_password) | (Required) The password for the ADMIN user. Must be 12 to 30 characters and contain at least one uppercase, one lowercase, one numeric, and one special character. | `string` | n/a | yes |
-| <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | (Required) The OCID of the compartment where the Autonomous Database will be created. | `string` | n/a | yes |
-| <a name="input_db_name"></a> [db\_name](#input\_db\_name) | (Required) The database name. Must start with a letter, be alphanumeric only, and be at most 14 characters. | `string` | n/a | yes |
 | <a name="input_autonomous_database_defined_tags"></a> [autonomous\_database\_defined\_tags](#input\_autonomous\_database\_defined\_tags) | (Optional) (Updatable) Defined tags for the Autonomous Database resource. | `map(string)` | `{}` | no |
 | <a name="input_autonomous_database_freeform_tags"></a> [autonomous\_database\_freeform\_tags](#input\_autonomous\_database\_freeform\_tags) | (Optional) (Updatable) Free-form tags for the Autonomous Database resource. | `map(string)` | `{}` | no |
+| <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | (Required) The OCID of the compartment where the Autonomous Database will be created. | `string` | n/a | yes |
 | <a name="input_compute_count"></a> [compute\_count](#input\_compute\_count) | (Optional) The number of compute units (ECPUs or OCPUs) for the Autonomous Database. Minimum is 2 per provider API requirements. | `number` | `2` | no |
 | <a name="input_compute_model"></a> [compute\_model](#input\_compute\_model) | (Optional) The compute model of the Autonomous Database (ECPU or OCPU). For Always Free, only ECPU is supported. | `string` | `"ECPU"` | no |
 | <a name="input_data_storage_size_in_gb"></a> [data\_storage\_size\_in\_gb](#input\_data\_storage\_size\_in\_gb) | (Optional) The size, in gigabytes, of the data volume that will be created and attached to the database. Always Free databases are fixed at 20 GB. | `number` | `20` | no |
+| <a name="input_db_name"></a> [db\_name](#input\_db\_name) | (Required) The database name. Must start with a letter, be alphanumeric only, and be at most 14 characters. | `string` | n/a | yes |
 | <a name="input_db_version"></a> [db\_version](#input\_db\_version) | (Optional) A valid Oracle Database version for Autonomous Database. If not specified, the latest version is used. | `string` | `null` | no |
 | <a name="input_db_workload"></a> [db\_workload](#input\_db\_workload) | (Optional) (Updatable) The Autonomous Database workload type. Valid values: OLTP, DW, AJD, APEX. | `string` | `"OLTP"` | no |
 | <a name="input_display_name"></a> [display\_name](#input\_display\_name) | (Optional) (Updatable) The user-friendly name for the Autonomous Database. | `string` | `"autonomous-database"` | no |
@@ -67,6 +67,14 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v2.0.0` (2026-10-16)
+
+- :twisted_rightwards_arrows:**[PR #55](https://github.com/langburd/terraform-oci-free-tier-modules/pull/55)** - feat!: require OCI provider v9
+- chore(deps): update terraform oci to v9
+- feat!: require OCI provider v9<br><br>Modules now require oracle/oci >= 9.0, < 10.0 (replaces Renovate's<br>"< 9.11", which dropped the lower bound). Examples use ~> 9.0.<br>The only v9 breaking change (removal of distributed_database) does<br>not affect any module.<br><br>BREAKING CHANGE: consumers must use oracle/oci v9.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:langburd/terraform-oci-free-tier-modules#55 -->
 
 ## `v1.1.1` (2026-06-20)
 

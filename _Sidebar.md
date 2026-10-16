@@ -11,6 +11,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕apm#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕apm#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕apm#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕apm#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕apm#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕apm#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -27,6 +28,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕autonomous_database#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕autonomous_database#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕autonomous_database#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕autonomous_database#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕autonomous_database#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕autonomous_database#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -43,6 +45,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕bastion#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕bastion#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕bastion#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕bastion#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕bastion#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕bastion#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -59,11 +62,11 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume#v114-2026-06-20">v1.1.4 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume#v113-2026-04-05">v1.1.3 (2026-04-05)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume#v112-2026-04-05">v1.1.2 (2026-04-05)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume#v111-2026-04-05">v1.1.1 (2026-04-05)</a></li>
-               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
           </ul>
         </li>
       </ul>
@@ -77,11 +80,11 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget#v102-2026-04-02">v1.0.2 (2026-04-02)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget#v101-2026-04-02">v1.0.1 (2026-04-02)</a></li>
-               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget#v100-2026-04-02">v1.0.0 (2026-04-02)</a></li>
           </ul>
         </li>
       </ul>
@@ -95,6 +98,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -111,6 +115,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕compute#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕compute#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕compute#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕compute#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕compute#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕compute#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -127,6 +132,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕connector_hub#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕connector_hub#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕connector_hub#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕connector_hub#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕connector_hub#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕connector_hub#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -143,6 +149,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕email_delivery#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕email_delivery#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕email_delivery#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕email_delivery#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕email_delivery#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕email_delivery#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -159,11 +166,11 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity#v102-2026-04-02">v1.0.2 (2026-04-02)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity#v101-2026-04-02">v1.0.1 (2026-04-02)</a></li>
-               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕identity#v100-2026-04-02">v1.0.0 (2026-04-02)</a></li>
           </ul>
         </li>
       </ul>
@@ -194,6 +201,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕load_balancer#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕load_balancer#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕load_balancer#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕load_balancer#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕load_balancer#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕load_balancer#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -210,6 +218,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕logging#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕logging#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕logging#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕logging#v101-2026-06-20">v1.0.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕logging#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
           </ul>
@@ -225,6 +234,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕monitoring#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕monitoring#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕monitoring#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕monitoring#v101-2026-06-20">v1.0.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕monitoring#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
           </ul>
@@ -240,6 +250,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -256,6 +267,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_load_balancer#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_load_balancer#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_load_balancer#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_load_balancer#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_load_balancer#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_load_balancer#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -272,6 +284,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_security_group#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_security_group#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_security_group#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_security_group#v101-2026-06-20">v1.0.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_security_group#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
           </ul>
@@ -287,6 +300,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕nosql#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕nosql#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕nosql#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕nosql#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕nosql#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕nosql#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -303,6 +317,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕notifications#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕notifications#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕notifications#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕notifications#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕notifications#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕notifications#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -319,6 +334,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -351,6 +367,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_cluster#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_cluster#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_cluster#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_cluster#v101-2026-06-20">v1.0.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_cluster#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
           </ul>
@@ -366,6 +383,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_node_pool#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_node_pool#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_node_pool#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_node_pool#v101-2026-06-20">v1.0.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_node_pool#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
           </ul>
@@ -381,6 +399,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕security_list#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕security_list#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕security_list#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕security_list#v101-2026-06-20">v1.0.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕security_list#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
           </ul>
@@ -396,6 +415,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕subnet#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕subnet#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕subnet#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕subnet#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕subnet#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕subnet#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -412,6 +432,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
@@ -428,6 +449,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vcn#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vcn#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vcn#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vcn#v112-2026-06-20">v1.1.2 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vcn#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vcn#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
@@ -445,6 +467,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vpn#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vpn#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vpn#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vpn#v101-2026-06-20">v1.0.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vpn#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
           </ul>

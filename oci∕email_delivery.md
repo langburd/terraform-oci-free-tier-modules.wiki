@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_email_delivery" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/email_delivery/v1.1.1"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/email_delivery/v2.0.0"
 
   # See inputs below for additional required parameters
 }
@@ -18,13 +18,13 @@ module "oci_email_delivery" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 8.0, < 9.0 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 9.0, < 10.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 8.0, < 9.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 9.0, < 10.0 |
 
 ## Modules
 
@@ -43,12 +43,12 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | (Required) The OCID of the compartment containing the email delivery resources. | `string` | n/a | yes |
-| <a name="input_email_domain_name"></a> [email\_domain\_name](#input\_email\_domain\_name) | (Required) The name of the email domain (e.g. example.com). | `string` | n/a | yes |
-| <a name="input_sender_email_address"></a> [sender\_email\_address](#input\_sender\_email\_address) | (Required) The email address of the sender. | `string` | n/a | yes |
 | <a name="input_create_dkim"></a> [create\_dkim](#input\_create\_dkim) | (Optional) Whether to create a DKIM record for the email domain. Defaults to true. | `bool` | `true` | no |
 | <a name="input_dkim_name"></a> [dkim\_name](#input\_dkim\_name) | (Optional) The name of the DKIM selector. Used as the DKIM selector prefix. | `string` | `"dkim"` | no |
 | <a name="input_email_defined_tags"></a> [email\_defined\_tags](#input\_email\_defined\_tags) | Defined tags for the email delivery resources. | `map(string)` | `{}` | no |
+| <a name="input_email_domain_name"></a> [email\_domain\_name](#input\_email\_domain\_name) | (Required) The name of the email domain (e.g. example.com). | `string` | n/a | yes |
 | <a name="input_email_freeform_tags"></a> [email\_freeform\_tags](#input\_email\_freeform\_tags) | Free-form tags for the email delivery resources. | `map(string)` | `{}` | no |
+| <a name="input_sender_email_address"></a> [sender\_email\_address](#input\_sender\_email\_address) | (Required) The email address of the sender. | `string` | n/a | yes |
 
 ## Outputs
 
@@ -62,6 +62,14 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v2.0.0` (2026-10-16)
+
+- :twisted_rightwards_arrows:**[PR #55](https://github.com/langburd/terraform-oci-free-tier-modules/pull/55)** - feat!: require OCI provider v9
+- chore(deps): update terraform oci to v9
+- feat!: require OCI provider v9<br><br>Modules now require oracle/oci >= 9.0, < 10.0 (replaces Renovate's<br>"< 9.11", which dropped the lower bound). Examples use ~> 9.0.<br>The only v9 breaking change (removal of distributed_database) does<br>not affect any module.<br><br>BREAKING CHANGE: consumers must use oracle/oci v9.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:langburd/terraform-oci-free-tier-modules#55 -->
 
 ## `v1.1.1` (2026-06-20)
 

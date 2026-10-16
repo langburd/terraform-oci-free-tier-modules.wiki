@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_oke_node_pool" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/oke_node_pool/v1.0.1"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/oke_node_pool/v2.0.0"
 
   # See inputs below for additional required parameters
 }
@@ -18,13 +18,13 @@ module "oci_oke_node_pool" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 8.0, < 9.0 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 9.0, < 10.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 8.0, < 9.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 9.0, < 10.0 |
 
 ## Modules
 
@@ -41,22 +41,22 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
+| <a name="input_boot_volume_size_in_gbs"></a> [boot\_volume\_size\_in\_gbs](#input\_boot\_volume\_size\_in\_gbs) | Boot volume size in GBs for each node. | `number` | `50` | no |
 | <a name="input_cluster_id"></a> [cluster\_id](#input\_cluster\_id) | OCID of the OKE cluster to which this node pool belongs. | `string` | n/a | yes |
 | <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | OCID of the compartment in which to create the node pool. | `string` | n/a | yes |
 | <a name="input_image_id"></a> [image\_id](#input\_image\_id) | OCID of the node image to use. | `string` | n/a | yes |
-| <a name="input_kubernetes_version"></a> [kubernetes\_version](#input\_kubernetes\_version) | Kubernetes version for the node pool (e.g. v1.32.1). | `string` | n/a | yes |
-| <a name="input_node_pool_name"></a> [node\_pool\_name](#input\_node\_pool\_name) | Display name for the node pool. | `string` | n/a | yes |
-| <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | OCID of the subnet in which nodes will be placed. | `string` | n/a | yes |
-| <a name="input_boot_volume_size_in_gbs"></a> [boot\_volume\_size\_in\_gbs](#input\_boot\_volume\_size\_in\_gbs) | Boot volume size in GBs for each node. | `number` | `50` | no |
 | <a name="input_is_pv_encryption_in_transit_enabled"></a> [is\_pv\_encryption\_in\_transit\_enabled](#input\_is\_pv\_encryption\_in\_transit\_enabled) | (Optional) Whether in-transit encryption is enabled for the boot volume. | `bool` | `true` | no |
+| <a name="input_kubernetes_version"></a> [kubernetes\_version](#input\_kubernetes\_version) | Kubernetes version for the node pool (e.g. v1.32.1). | `string` | n/a | yes |
 | <a name="input_node_count"></a> [node\_count](#input\_node\_count) | Total number of nodes to provision across all Availability Domains. Nodes are distributed round-robin across ADs; for even distribution use a multiple of the AD count in your region. | `number` | `2` | no |
 | <a name="input_node_pool_defined_tags"></a> [node\_pool\_defined\_tags](#input\_node\_pool\_defined\_tags) | Defined tags to apply to the node pool. | `map(string)` | `{}` | no |
 | <a name="input_node_pool_freeform_tags"></a> [node\_pool\_freeform\_tags](#input\_node\_pool\_freeform\_tags) | Freeform tags to apply to the node pool. | `map(string)` | `{}` | no |
+| <a name="input_node_pool_name"></a> [node\_pool\_name](#input\_node\_pool\_name) | Display name for the node pool. | `string` | n/a | yes |
 | <a name="input_node_shape"></a> [node\_shape](#input\_node\_shape) | Shape of each node. Only VM.Standard.A1.Flex is supported for OKE; VM.Standard.E2.1.Micro is not compatible with OKE node pools. | `string` | `"VM.Standard.A1.Flex"` | no |
 | <a name="input_node_shape_memory_in_gbs"></a> [node\_shape\_memory\_in\_gbs](#input\_node\_shape\_memory\_in\_gbs) | Memory in GBs per node (only applies to Flex shapes). | `number` | `6` | no |
 | <a name="input_node_shape_ocpus"></a> [node\_shape\_ocpus](#input\_node\_shape\_ocpus) | Number of OCPUs per node (only applies to Flex shapes). | `number` | `1` | no |
 | <a name="input_nsg_ids"></a> [nsg\_ids](#input\_nsg\_ids) | List of NSG OCIDs to associate with node pool VNICs. | `list(string)` | `[]` | no |
 | <a name="input_ssh_public_key"></a> [ssh\_public\_key](#input\_ssh\_public\_key) | SSH public key to inject into nodes. Must start with 'ssh-' or 'ecdsa-', or be null. | `string` | `null` | no |
+| <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | OCID of the subnet in which nodes will be placed. | `string` | n/a | yes |
 
 ## Outputs
 
@@ -68,6 +68,14 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v2.0.0` (2026-10-16)
+
+- :twisted_rightwards_arrows:**[PR #55](https://github.com/langburd/terraform-oci-free-tier-modules/pull/55)** - feat!: require OCI provider v9
+- chore(deps): update terraform oci to v9
+- feat!: require OCI provider v9<br><br>Modules now require oracle/oci >= 9.0, < 10.0 (replaces Renovate's<br>"< 9.11", which dropped the lower bound). Examples use ~> 9.0.<br>The only v9 breaking change (removal of distributed_database) does<br>not affect any module.<br><br>BREAKING CHANGE: consumers must use oracle/oci v9.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:langburd/terraform-oci-free-tier-modules#55 -->
 
 ## `v1.0.1` (2026-06-20)
 

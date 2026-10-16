@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_compute" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/compute/v1.1.1"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/compute/v2.0.0"
 
   # See inputs below for additional required parameters
 }
@@ -18,13 +18,13 @@ module "oci_compute" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 8.0, < 9.0 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | >= 9.0, < 10.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 8.0, < 9.0 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | >= 9.0, < 10.0 |
 
 ## Modules
 
@@ -41,20 +41,20 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | (Required) The OCID of the compartment in which to create the compute instance. | `string` | n/a | yes |
-| <a name="input_image_id"></a> [image\_id](#input\_image\_id) | (Required) The OCID of the image to use for the instance boot volume. | `string` | n/a | yes |
-| <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | (Required) The OCID of the subnet in which to place the instance's primary VNIC. | `string` | n/a | yes |
 | <a name="input_assign_public_ip"></a> [assign\_public\_ip](#input\_assign\_public\_ip) | (Optional) Whether to assign a public IP to the instance's primary VNIC. Defaults to false (secure). Set to true only when the instance must be reachable from the internet. | `bool` | `false` | no |
 | <a name="input_availability_domain_number"></a> [availability\_domain\_number](#input\_availability\_domain\_number) | (Optional) 1-indexed availability domain number used to select the AD for the instance. | `number` | `1` | no |
 | <a name="input_boot_volume_size_in_gbs"></a> [boot\_volume\_size\_in\_gbs](#input\_boot\_volume\_size\_in\_gbs) | (Optional) Size of the boot volume in GBs. | `number` | `50` | no |
+| <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | (Required) The OCID of the compartment in which to create the compute instance. | `string` | n/a | yes |
 | <a name="input_compute_defined_tags"></a> [compute\_defined\_tags](#input\_compute\_defined\_tags) | (Optional) (Updatable) Defined tags for the compute instance. | `map(string)` | `{}` | no |
 | <a name="input_compute_freeform_tags"></a> [compute\_freeform\_tags](#input\_compute\_freeform\_tags) | (Optional) (Updatable) Free-form tags for the compute instance. | `map(string)` | `{}` | no |
+| <a name="input_image_id"></a> [image\_id](#input\_image\_id) | (Required) The OCID of the image to use for the instance boot volume. | `string` | n/a | yes |
 | <a name="input_instance_display_name"></a> [instance\_display\_name](#input\_instance\_display\_name) | (Optional) A user-friendly name for the instance. | `string` | `"instance"` | no |
 | <a name="input_nsg_ids"></a> [nsg\_ids](#input\_nsg\_ids) | (Optional) List of Network Security Group OCIDs to associate with the instance's primary VNIC. | `list(string)` | `[]` | no |
 | <a name="input_shape"></a> [shape](#input\_shape) | (Optional) The shape of the instance. Must be one of the supported Free Tier shapes. | `string` | `"VM.Standard.E2.1.Micro"` | no |
 | <a name="input_shape_memory_in_gbs"></a> [shape\_memory\_in\_gbs](#input\_shape\_memory\_in\_gbs) | (Optional) Amount of memory in GBs for Flex shapes. Ignored for fixed shapes. | `number` | `6` | no |
 | <a name="input_shape_ocpus"></a> [shape\_ocpus](#input\_shape\_ocpus) | (Optional) Number of OCPUs for Flex shapes. Ignored for fixed shapes. | `number` | `1` | no |
 | <a name="input_ssh_authorized_keys"></a> [ssh\_authorized\_keys](#input\_ssh\_authorized\_keys) | (Optional) One or more public SSH keys to place in the instance's authorized\_keys file. Null omits the key from instance metadata. | `string` | `null` | no |
+| <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | (Required) The OCID of the subnet in which to place the instance's primary VNIC. | `string` | n/a | yes |
 | <a name="input_user_data"></a> [user\_data](#input\_user\_data) | (Optional) Base64-encoded cloud-init user data to pass to the instance. Treat cloud-init scripts as trusted code — they run as root on first boot and are visible in the OCI console. Null omits user\_data from instance metadata. | `string` | `null` | no |
 
 ## Outputs
@@ -70,6 +70,14 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v2.0.0` (2026-10-16)
+
+- :twisted_rightwards_arrows:**[PR #55](https://github.com/langburd/terraform-oci-free-tier-modules/pull/55)** - feat!: require OCI provider v9
+- chore(deps): update terraform oci to v9
+- feat!: require OCI provider v9<br><br>Modules now require oracle/oci >= 9.0, < 10.0 (replaces Renovate's<br>"< 9.11", which dropped the lower bound). Examples use ~> 9.0.<br>The only v9 breaking change (removal of distributed_database) does<br>not affect any module.<br><br>BREAKING CHANGE: consumers must use oracle/oci v9.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:langburd/terraform-oci-free-tier-modules#55 -->
 
 ## `v1.1.1` (2026-06-20)
 
