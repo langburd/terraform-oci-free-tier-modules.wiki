@@ -98,6 +98,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates#v210-2026-10-18">v2.1.0 (2026-10-18)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
@@ -250,11 +251,11 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#v220-2026-10-18">v2.2.0 (2026-10-18)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#v210-2026-10-18">v2.1.0 (2026-10-18)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
-               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
           </ul>
         </li>
       </ul>

@@ -12,7 +12,7 @@ providing an overview of their functionality and the latest versions.
 | [oci/bastion](/langburd/terraform-oci-free-tier-modules/wiki/oci∕bastion) | v2.0.0 |
 | [oci/block_volume](/langburd/terraform-oci-free-tier-modules/wiki/oci∕block_volume) | v2.0.0 |
 | [oci/budget](/langburd/terraform-oci-free-tier-modules/wiki/oci∕budget) | v2.0.0 |
-| [oci/certificates](/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates) | v2.0.0 |
+| [oci/certificates](/langburd/terraform-oci-free-tier-modules/wiki/oci∕certificates) | v2.1.0 |
 | [oci/compute](/langburd/terraform-oci-free-tier-modules/wiki/oci∕compute) | v2.0.0 |
 | [oci/connector_hub](/langburd/terraform-oci-free-tier-modules/wiki/oci∕connector_hub) | v2.0.0 |
 | [oci/email_delivery](/langburd/terraform-oci-free-tier-modules/wiki/oci∕email_delivery) | v2.0.0 |
@@ -21,7 +21,7 @@ providing an overview of their functionality and the latest versions.
 | [oci/load_balancer](/langburd/terraform-oci-free-tier-modules/wiki/oci∕load_balancer) | v2.0.0 |
 | [oci/logging](/langburd/terraform-oci-free-tier-modules/wiki/oci∕logging) | v2.0.0 |
 | [oci/monitoring](/langburd/terraform-oci-free-tier-modules/wiki/oci∕monitoring) | v2.0.0 |
-| [oci/mysql](/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql) | v2.1.0 |
+| [oci/mysql](/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql) | v2.2.0 |
 | [oci/network_load_balancer](/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_load_balancer) | v2.0.0 |
 | [oci/network_security_group](/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_security_group) | v2.0.0 |
 | [oci/nosql](/langburd/terraform-oci-free-tier-modules/wiki/oci∕nosql) | v2.0.0 |
