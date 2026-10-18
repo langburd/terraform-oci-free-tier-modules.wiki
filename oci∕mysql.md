@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_mysql" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/mysql/v2.0.0"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/mysql/v2.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -34,6 +34,7 @@ No modules.
 
 | Name | Type |
 |------|------|
+| [oci_identity_policy.nsg](https://registry.terraform.io/providers/oracle/oci/latest/docs/resources/identity_policy) | resource |
 | [oci_mysql_mysql_db_system.this](https://registry.terraform.io/providers/oracle/oci/latest/docs/resources/mysql_mysql_db_system) | resource |
 
 ## Inputs
@@ -42,14 +43,21 @@ No modules.
 |------|-------------|------|---------|:--------:|
 | <a name="input_admin_password"></a> [admin\_password](#input\_admin\_password) | (Required) The password for the administrative user. The password must be between 8 and 32 characters long, and must contain at least 1 numeric character, 1 lowercase character, 1 uppercase character, and 1 special character. | `string` | n/a | yes |
 | <a name="input_admin_username"></a> [admin\_username](#input\_admin\_username) | (Optional) The username for the administrative user. | `string` | `"admin"` | no |
+| <a name="input_automatic_backup_retention"></a> [automatic\_backup\_retention](#input\_automatic\_backup\_retention) | (Optional) (Updatable) Whether automatic backups are kept or deleted when the DB System is deleted. Supported values: DELETE, RETAIN. Null keeps the OCI default. | `string` | `null` | no |
 | <a name="input_availability_domain"></a> [availability\_domain](#input\_availability\_domain) | (Required) The availability domain on which to deploy the Read/Write endpoint. This should be the name of the availability domain (e.g. 'Uocm:PHX-AD-1'). Always Free MySQL is only available in the home region. | `string` | n/a | yes |
-| <a name="input_backup_is_enabled"></a> [backup\_is\_enabled](#input\_backup\_is\_enabled) | (Optional) Whether to enable automatic backups for the MySQL DB System. | `bool` | `true` | no |
+| <a name="input_backup_is_enabled"></a> [backup\_is\_enabled](#input\_backup\_is\_enabled) | (Optional) Whether to enable automatic backups for the MySQL DB System. Ignored for MySQL.Free: Always Free systems always take a daily automatic backup (1-day retention) and reject a backup policy. | `bool` | `true` | no |
 | <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | (Required) The OCID of the compartment where the MySQL DB System will be created. | `string` | n/a | yes |
-| <a name="input_data_storage_size_in_gb"></a> [data\_storage\_size\_in\_gb](#input\_data\_storage\_size\_in\_gb) | (Optional) Initial size of the data volume in gigabytes that will be created and attached. Must be <= 50 for Always Free tier. | `number` | `50` | no |
+| <a name="input_data_storage_size_in_gb"></a> [data\_storage\_size\_in\_gb](#input\_data\_storage\_size\_in\_gb) | (Optional) Initial size of the data volume in gigabytes that will be created and attached. Must be <= 50. Ignored for MySQL.Free, whose storage is fixed at 50 GB. | `number` | `50` | no |
+| <a name="input_final_backup"></a> [final\_backup](#input\_final\_backup) | (Optional) (Updatable) Whether a final backup is taken when the DB System is deleted. Supported values: SKIP\_FINAL\_BACKUP, REQUIRE\_FINAL\_BACKUP. Null keeps the OCI default. | `string` | `null` | no |
+| <a name="input_hostname_label"></a> [hostname\_label](#input\_hostname\_label) | (Optional) Hostname for the DB System's primary endpoint. Together with the subnet and VCN DNS labels it forms the FQDN (e.g. mysql.db.myvcn.oraclevcn.com). Null leaves the endpoint without a DNS name. | `string` | `null` | no |
+| <a name="input_is_delete_protected"></a> [is\_delete\_protected](#input\_is\_delete\_protected) | (Optional) (Updatable) Whether the DB System is protected against deletion. Must be set to false (and applied) before the DB System can be destroyed. | `bool` | `true` | no |
 | <a name="input_is_highly_available"></a> [is\_highly\_available](#input\_is\_highly\_available) | (Optional) Specifies if the DB System is highly available. Must be false for Always Free tier. | `bool` | `false` | no |
+| <a name="input_maintenance_window_start_time"></a> [maintenance\_window\_start\_time](#input\_maintenance\_window\_start\_time) | (Optional) (Updatable) Start of the weekly 2-hour maintenance window, as "{day-of-week} {HH:MM}" in UTC (e.g. "sun 02:00"). Null lets OCI choose. | `string` | `null` | no |
 | <a name="input_mysql_defined_tags"></a> [mysql\_defined\_tags](#input\_mysql\_defined\_tags) | (Optional) (Updatable) Defined tags for the MySQL DB System resource. | `map(string)` | `{}` | no |
 | <a name="input_mysql_display_name"></a> [mysql\_display\_name](#input\_mysql\_display\_name) | (Optional) (Updatable) The user-friendly name for the MySQL DB System. | `string` | `"mysql"` | no |
 | <a name="input_mysql_freeform_tags"></a> [mysql\_freeform\_tags](#input\_mysql\_freeform\_tags) | (Optional) (Updatable) Free-form tags for the MySQL DB System resource. | `map(string)` | `{}` | no |
+| <a name="input_network_compartment_id"></a> [network\_compartment\_id](#input\_network\_compartment\_id) | (Optional) OCID of the compartment holding the subnet and NSGs, when it differs from compartment\_id. With nsg\_ids, the resource-principal policy that lets the DB system join its NSGs is created there. | `string` | `null` | no |
+| <a name="input_nsg_ids"></a> [nsg\_ids](#input\_nsg\_ids) | (Optional) (Updatable) OCIDs of the Network Security Groups the DB System's endpoint is added to. When set, the module also creates the IAM policy the DB System's resource principal needs to create its VNIC and join the NSGs. | `list(string)` | `[]` | no |
 | <a name="input_shape_name"></a> [shape\_name](#input\_shape\_name) | (Optional) The name of the shape. The shape determines the resources allocated to the MySQL DB System. For Always Free, use 'MySQL.Free'. Shape availability varies by region. | `string` | `"MySQL.Free"` | no |
 | <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | (Required) The OCID of the subnet the MySQL DB System is associated with. | `string` | n/a | yes |
 
@@ -58,12 +66,24 @@ No modules.
 | Name | Description |
 |------|-------------|
 | <a name="output_mysql_db_system_id"></a> [mysql\_db\_system\_id](#output\_mysql\_db\_system\_id) | OCID of the MySQL DB System resource. |
+| <a name="output_mysql_hostname"></a> [mysql\_hostname](#output\_mysql\_hostname) | Hostname of the primary endpoint of the MySQL DB System (the label or the FQDN, not yet verified against a live DB system). Null unless hostname\_label is set. |
 | <a name="output_mysql_ip_address"></a> [mysql\_ip\_address](#output\_mysql\_ip\_address) | The IP address of the primary endpoint of the MySQL DB System. |
 | <a name="output_mysql_port"></a> [mysql\_port](#output\_mysql\_port) | The port for primary endpoint of the MySQL DB System to listen on. |
 
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v2.1.0` (2026-10-18)
+
+- :twisted_rightwards_arrows:**[PR #57](https://github.com/langburd/terraform-oci-free-tier-modules/pull/57)** - feat: MySQL, Object Storage, S3 access user and vault secrets modules for Vaultwarden
+- feat(mysql): add NSG, hostname, maintenance window and deletion policy inputs<br><br>Expose nsg_ids, hostname_label, maintenance_window_start_time, is_delete_protected,<br>final_backup and automatic_backup_retention, and output the endpoint hostname.<br>Defaults keep today's behaviour (delete protection on, other settings left to OCI).
+- fix: address code review findings<br><br>- oci/mysql/outputs.tf:18 mark mysql_hostname output sensitive, matching sibling endpoint outputs<br>- oci/object_storage/variables.tf:102 add upper bound (36500) to previous_version_retention_days and drop redundant coalesce<br>- oci/object_storage/main.tf:58 use var.region directly in lifecycle service policy (validation guarantees it is set)<br>- oci/object_storage/tests: add rejects_retention_days_out_of_range and rejects_invalid_region runs<br>- oci/s3_access_user/variables.tf:1 declare compartment_id before tenancy_id per variable ordering convention<br>- oci/s3_access_user/tests: run policy_is_scoped_to_buckets at plan with group id override; add custom_inputs_are_passed_through run<br>- oci/vault_secrets/tests: add rejects_invalid_compartment_ocid and rejects_invalid_key_ocid runs
+- fix(mysql): omit backup policy and storage size for MySQL.Free<br><br>Creating an Always Free DB system fails with "Cannot specify backup policy with<br>'CreateDbSystem' operation for an Always Free DB system" because the module always<br>sent a backup_policy block. MySQL.Free has fixed 50 GB storage and fixed daily<br>backups, so neither backup_policy nor data_storage_size_in_gb is sent for that<br>shape; paid shapes keep the previous behaviour.
+- fix(mysql): grant the DB system's resource principal NSG and VNIC access<br><br>With nsg_ids set, creating a DB system fails (FAILED state, work request<br>AuthorizationFailed, audit CreateInternalVnic 404) unless the mysqldbsystem resource<br>principal may create VNICs and update NSG membership. Create that policy whenever<br>nsg_ids is non-empty, in network_compartment_id (default compartment_id), using the<br>statements from the MySQL HeatWave Mandatory Policies page.
+- fix: address code review findings<br><br>- oci/s3_access_user/main.tf:19 restrict user to customer secret keys via capabilities management<br>- oci/s3_access_user/README.md document key rotation and disabled credential types<br>- oci/object_storage/variables.tf:116 accept gov and other multi-segment region identifiers<br>- oci/object_storage/variables.tf:98 note lifecycle rule needs bucket versioning<br>- oci/mysql/outputs.tf:20 soften mysql_hostname description until verified live<br>- oci/mysql/tests/mysql.tftest.hcl:30 drop stray blank line
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:langburd/terraform-oci-free-tier-modules#57 -->
 
 ## `v2.0.0` (2026-10-16)
 

@@ -250,6 +250,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#v210-2026-10-18">v2.1.0 (2026-10-18)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
@@ -334,6 +335,7 @@
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage#attributes">Attributes</a></li>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage#changelog">Changelog</a>
           <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage#v210-2026-10-18">v2.1.0 (2026-10-18)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage#v200-2026-10-16">v2.0.0 (2026-10-16)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
@@ -393,6 +395,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕s3_access_user"><b>oci/s3_access_user</b></a></summary>
+      <ul>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕s3_access_user#usage">Usage</a></li>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕s3_access_user#attributes">Attributes</a></li>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕s3_access_user#changelog">Changelog</a>
+          <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕s3_access_user#v100-2026-10-18">v1.0.0 (2026-10-18)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕security_list"><b>oci/security_list</b></a></summary>
       <ul>
         <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕security_list#usage">Usage</a></li>
@@ -436,6 +452,20 @@
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault#v111-2026-06-20">v1.1.1 (2026-06-20)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault#v110-2026-04-04">v1.1.0 (2026-04-04)</a></li>
                <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault#v100-2026-04-04">v1.0.0 (2026-04-04)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault_secrets"><b>oci/vault_secrets</b></a></summary>
+      <ul>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault_secrets#usage">Usage</a></li>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault_secrets#attributes">Attributes</a></li>
+        <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault_secrets#changelog">Changelog</a>
+          <ul>
+               <li><a href="/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault_secrets#v100-2026-10-18">v1.0.0 (2026-10-18)</a></li>
           </ul>
         </li>
       </ul>

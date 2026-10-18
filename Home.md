@@ -21,18 +21,20 @@ providing an overview of their functionality and the latest versions.
 | [oci/load_balancer](/langburd/terraform-oci-free-tier-modules/wiki/oci∕load_balancer) | v2.0.0 |
 | [oci/logging](/langburd/terraform-oci-free-tier-modules/wiki/oci∕logging) | v2.0.0 |
 | [oci/monitoring](/langburd/terraform-oci-free-tier-modules/wiki/oci∕monitoring) | v2.0.0 |
-| [oci/mysql](/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql) | v2.0.0 |
+| [oci/mysql](/langburd/terraform-oci-free-tier-modules/wiki/oci∕mysql) | v2.1.0 |
 | [oci/network_load_balancer](/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_load_balancer) | v2.0.0 |
 | [oci/network_security_group](/langburd/terraform-oci-free-tier-modules/wiki/oci∕network_security_group) | v2.0.0 |
 | [oci/nosql](/langburd/terraform-oci-free-tier-modules/wiki/oci∕nosql) | v2.0.0 |
 | [oci/notifications](/langburd/terraform-oci-free-tier-modules/wiki/oci∕notifications) | v2.0.0 |
-| [oci/object_storage](/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage) | v2.0.0 |
+| [oci/object_storage](/langburd/terraform-oci-free-tier-modules/wiki/oci∕object_storage) | v2.1.0 |
 | [oci/oci_profile_reader](/langburd/terraform-oci-free-tier-modules/wiki/oci∕oci_profile_reader) | v1.0.2 |
 | [oci/oke_cluster](/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_cluster) | v2.0.0 |
 | [oci/oke_node_pool](/langburd/terraform-oci-free-tier-modules/wiki/oci∕oke_node_pool) | v2.0.0 |
+| [oci/s3_access_user](/langburd/terraform-oci-free-tier-modules/wiki/oci∕s3_access_user) | v1.0.0 |
 | [oci/security_list](/langburd/terraform-oci-free-tier-modules/wiki/oci∕security_list) | v2.0.0 |
 | [oci/subnet](/langburd/terraform-oci-free-tier-modules/wiki/oci∕subnet) | v2.0.0 |
 | [oci/vault](/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault) | v2.0.0 |
+| [oci/vault_secrets](/langburd/terraform-oci-free-tier-modules/wiki/oci∕vault_secrets) | v1.0.0 |
 | [oci/vcn](/langburd/terraform-oci-free-tier-modules/wiki/oci∕vcn) | v2.0.0 |
 | [oci/vpn](/langburd/terraform-oci-free-tier-modules/wiki/oci∕vpn) | v2.0.0 |
 

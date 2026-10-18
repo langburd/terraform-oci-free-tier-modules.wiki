@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "oci_object_storage" {
-  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/object_storage/v2.0.0"
+  source = "git::https://github.com/langburd/terraform-oci-free-tier-modules.git?ref=oci/object_storage/v2.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -34,7 +34,9 @@ No modules.
 
 | Name | Type |
 |------|------|
+| [oci_identity_policy.lifecycle](https://registry.terraform.io/providers/oracle/oci/latest/docs/resources/identity_policy) | resource |
 | [oci_objectstorage_bucket.this](https://registry.terraform.io/providers/oracle/oci/latest/docs/resources/objectstorage_bucket) | resource |
+| [oci_objectstorage_object_lifecycle_policy.this](https://registry.terraform.io/providers/oracle/oci/latest/docs/resources/objectstorage_object_lifecycle_policy) | resource |
 | [oci_objectstorage_namespace.this](https://registry.terraform.io/providers/oracle/oci/latest/docs/data-sources/objectstorage_namespace) | data source |
 
 ## Inputs
@@ -50,6 +52,8 @@ No modules.
 | <a name="input_compartment_id"></a> [compartment\_id](#input\_compartment\_id) | (Required) Compartment OCID where the bucket will be created. | `string` | n/a | yes |
 | <a name="input_kms_key_id"></a> [kms\_key\_id](#input\_kms\_key\_id) | (Optional) The OCID of a KMS key for customer-managed encryption (CMK). Null uses Oracle-managed encryption. Note: CMK requires a paid OCI Vault -- free-tier users should leave this null. | `string` | `null` | no |
 | <a name="input_object_events_enabled"></a> [object\_events\_enabled](#input\_object\_events\_enabled) | (Optional) (Updatable) Whether object-level events are emitted for this bucket. Defaults to true to enable audit trails. | `bool` | `true` | no |
+| <a name="input_previous_version_retention_days"></a> [previous\_version\_retention\_days](#input\_previous\_version\_retention\_days) | (Optional) Delete non-current object versions this many days after they stop being current. Creates a lifecycle policy plus the IAM policy the regional Object Storage service needs to run it (requires region). Only takes effect on a bucket with versioning enabled. Null disables both. | `number` | `null` | no |
+| <a name="input_region"></a> [region](#input\_region) | (Optional) Region identifier of the bucket (e.g. il-jerusalem-1). Required with previous\_version\_retention\_days, to grant the regional Object Storage service access. | `string` | `null` | no |
 | <a name="input_storage_tier"></a> [storage\_tier](#input\_storage\_tier) | (Optional) Storage tier for the bucket. Supported values: Standard, Archive. NOTE: This attribute is immutable after bucket creation. | `string` | `"Standard"` | no |
 | <a name="input_versioning"></a> [versioning](#input\_versioning) | (Optional) (Updatable) Versioning state for the bucket. Defaults to Enabled for data protection. Supported values: Enabled, Suspended, Disabled. | `string` | `"Enabled"` | no |
 
@@ -64,6 +68,15 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v2.1.0` (2026-10-18)
+
+- :twisted_rightwards_arrows:**[PR #57](https://github.com/langburd/terraform-oci-free-tier-modules/pull/57)** - feat: MySQL, Object Storage, S3 access user and vault secrets modules for Vaultwarden
+- feat(object_storage): add previous-version lifecycle rule<br><br>previous_version_retention_days deletes non-current object versions after N days.<br>It also creates the bucket-scoped IAM policy the regional Object Storage service<br>needs to run lifecycle rules (region input); without it OCI never applies them.
+- fix: address code review findings<br><br>- oci/mysql/outputs.tf:18 mark mysql_hostname output sensitive, matching sibling endpoint outputs<br>- oci/object_storage/variables.tf:102 add upper bound (36500) to previous_version_retention_days and drop redundant coalesce<br>- oci/object_storage/main.tf:58 use var.region directly in lifecycle service policy (validation guarantees it is set)<br>- oci/object_storage/tests: add rejects_retention_days_out_of_range and rejects_invalid_region runs<br>- oci/s3_access_user/variables.tf:1 declare compartment_id before tenancy_id per variable ordering convention<br>- oci/s3_access_user/tests: run policy_is_scoped_to_buckets at plan with group id override; add custom_inputs_are_passed_through run<br>- oci/vault_secrets/tests: add rejects_invalid_compartment_ocid and rejects_invalid_key_ocid runs
+- fix: address code review findings<br><br>- oci/s3_access_user/main.tf:19 restrict user to customer secret keys via capabilities management<br>- oci/s3_access_user/README.md document key rotation and disabled credential types<br>- oci/object_storage/variables.tf:116 accept gov and other multi-segment region identifiers<br>- oci/object_storage/variables.tf:98 note lifecycle rule needs bucket versioning<br>- oci/mysql/outputs.tf:20 soften mysql_hostname description until verified live<br>- oci/mysql/tests/mysql.tftest.hcl:30 drop stray blank line
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:langburd/terraform-oci-free-tier-modules#57 -->
 
 ## `v2.0.0` (2026-10-16)
 
